@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>BREAK VECTOR v0.30 — FIXED STICK</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>BREAK VECTOR v0.31 — INPUT & PACE</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#07111e;color:#e5f5ff;font:14px system-ui,-apple-system,sans-serif}button,input{font:inherit}button{cursor:pointer;touch-action:none}#app{max-width:560px;margin:auto;height:100dvh;padding:calc(5px + env(safe-area-inset-top)) 6px calc(4px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:0;position:relative}#field{position:relative;min-height:0;flex:1;border-radius:12px;border:1px solid #3a617e;overflow:hidden;background:#0e253a}canvas{width:100%;height:100%;display:block;touch-action:none}#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;pointer-events:none;text-shadow:0 2px 5px #001}#hud .meter{height:7px;border-radius:5px;overflow:hidden;background:#314157;margin:4px 0 3px;width:116px}#hud i{display:block;height:100%;width:100%;background:#74e4ce}#hud small{font-size:10px;color:#b0d0dd}#hudRight{text-align:right}#hudRight .meter{margin-left:auto}#bossHp{background:#f28aa0!important}#bossBreak{background:#efcb76!important}#scoreBar{position:absolute;left:8px;bottom:96px;right:8px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;text-shadow:0 2px 5px #001;font-weight:800;font-size:12px}#scoreBar b{font-size:19px;color:#fff1b1;display:block}#scoreBar em{font-style:normal;color:#f5c86b}#pause{position:absolute;right:8px;top:66px;z-index:2;background:#1a3851;border:1px solid #83a4c6;color:#fff;border-radius:6px;padding:5px;font-size:11px}#pause.hide{display:none}#ctrl{--control-x:50%;position:absolute;inset:0;z-index:3;pointer-events:none;touch-action:none}#actions{position:absolute;left:clamp(119px,var(--control-x),calc(100% - 119px));bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:14px;align-items:center;pointer-events:auto}.act{width:65px;height:65px;border:2px solid #b2d6ec;border-radius:50%;color:white;background:#357691;font-weight:900;white-space:nowrap}.act:disabled{opacity:.48}#def{width:77px;height:77px;background:#427c78;border-color:#a7f0e4}#def.warn{box-shadow:0 0 0 3px #f8a885,0 0 15px #ff7487}#special{background:#795982;border-color:#e4bded}#stick{display:none}#nub{display:none}#clabel{position:absolute;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));text-align:center;font-size:10px;color:#b0cadd;pointer-events:none;text-shadow:0 2px 5px #001}#overlay{position:absolute;inset:0;z-index:5;background:#061626f5;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:10px}#overlay.hide{display:none}h1{font-size:26px;color:#87e9e8;margin:0}h2{font-size:15px;margin:5px 0 0}p{font-size:13px;color:#d1e1ed;line-height:1.65;margin:0}.panel{border:1px solid #426784;background:#122c43;border-radius:10px;padding:10px;font-size:12px;line-height:1.7}.crafts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.craft{background:#183349;border:1px solid #4e7990;color:#e9f8ff;text-align:left;padding:10px;border-radius:8px;font-size:12px;line-height:1.6}.craft.selected{border:2px solid #7be4e6;background:#22516a}.settingChoice{min-width:79px;background:#183349;border:1px solid #537f95;border-radius:8px;color:#ecfbff;padding:11px 8px}.settingChoice.selected{border:2px solid #79e2d6;background:#21566a}.settingsActions{display:flex;gap:8px;justify-content:space-around;flex-wrap:wrap}.settingPreview{height:90px;position:relative;border:1px solid #51758d;border-radius:9px;background:#0e2035;overflow:hidden}.settingPreview::before{content:"A       D       S";position:absolute;left:clamp(119px,var(--preview-x),calc(100% - 119px));bottom:14px;transform:translateX(-50%);white-space:pre;font-size:17px;font-weight:900;color:#c5effa}.settingPreview::after{content:"DRAG";position:absolute;left:20px;top:33px;font-size:14px;font-weight:900;color:#a0e6f2;opacity:.8}.primary{border:0;border-radius:9px;background:#6ce0d5;color:#072d36;font-weight:900;padding:12px}.rankrow{display:grid;grid-template-columns:23px 1fr auto;gap:5px;border-bottom:1px solid #37516a;padding:4px 0}input{max-width:60%;background:#11293e;border:1px solid #8bb1ca;border-radius:6px;padding:8px;color:white}@media(max-width:385px){#actions{gap:9px}.act{width:60px;height:60px}#def{width:71px;height:71px}#scoreBar{bottom:92px}#clabel{bottom:calc(90px + env(safe-area-inset-bottom))}}
 #hud .leftHud{display:flex;align-items:flex-start;gap:6px}#hud .lifeHud{min-width:0}#portrait{height:60px;width:52px;min-width:52px;border:1px solid #8bc6d8;border-radius:7px;background:linear-gradient(140deg,#234d68,#15334b);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 9px #07131eaa}#portrait img{width:100%;height:100%;object-fit:cover}#portraitFallback{font-size:28px;color:#d6faff;font-weight:900}#hud .meter{width:92px}#dialog{position:absolute;bottom:205px;left:8px;right:8px;z-index:2;background:#061727e8;border-left:3px solid #83d8e6;border-radius:5px;padding:7px 10px;display:flex;flex-direction:column;gap:2px;pointer-events:none;box-shadow:0 2px 14px #0008}#dialog.hide{display:none}#dialog strong{font-size:10px;color:#8de8f1}#dialog span{font-size:12px;color:#edf8ff;text-shadow:0 1px 2px black}#actions .act span{font-size:11px}#special.activeMode{border-color:#ffe7a4;background:#a16a31;box-shadow:0 0 14px #ffd07d66}@media(max-width:385px){#portrait{height:50px;width:43px;min-width:43px}#hud .meter{width:79px}}
 
@@ -351,6 +351,60 @@ html,body{background:var(--ui-ink);color:var(--ui-text)}
   #stick::after{bottom:-19px; font-size:9px}
 }
 
+
+/* ================================================================
+ * v0.31：固定スティックの長押し対策・タッチ判定拡張
+ * タイトル／設定のスライダーには干渉しない範囲で選択を抑止。
+ * ================================================================ */
+html,body,#app{overscroll-behavior:none}
+#field,#field canvas,#hud,#scoreBar,#areaStatus,#leftStatus,#portrait,#dialog,
+#ctrl,#ctrl *{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-user-drag:none;
+}
+#ctrl,#stick,#actions,#actions .act{
+  touch-action:none;
+  -ms-touch-action:none;
+}
+#ctrl{
+  --stick-hit-size:clamp(124px,36vw,146px);
+  --stick-visual-size:clamp(98px,28vw,108px);
+}
+#stick{
+  width:var(--stick-hit-size);
+  height:var(--stick-hit-size);
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  z-index:4;
+  -webkit-tap-highlight-color:transparent;
+}
+#stick::before{
+  inset:auto;
+  left:50%; top:50%;
+  width:var(--stick-visual-size);
+  height:var(--stick-visual-size);
+  transform:translate(-50%,-50%);
+  border:2px solid rgba(201,221,246,.65);
+  background:radial-gradient(circle at 50% 50%,rgba(169,191,234,.22),rgba(48,66,104,.18) 58%,rgba(12,20,38,.08) 59%,rgba(9,13,25,.02) 72%);
+  box-shadow:inset 0 1px 10px rgba(220,234,255,.12),0 4px 18px rgba(7,10,18,.22);
+  box-sizing:border-box;
+}
+#ctrl.dragging #stick{border:0;box-shadow:none}
+#ctrl.dragging #stick::before{
+  border-color:rgba(242,193,78,.86);
+  box-shadow:inset 0 1px 10px rgba(220,234,255,.16),0 0 0 3px rgba(242,193,78,.16),0 6px 20px rgba(7,10,18,.30);
+}
+#stick::after{bottom:0px;pointer-events:none}
+#nub{z-index:1;touch-action:none}
+/* スティックの拡大判定がボタンと近づいても、アクションが優先される */
+#actions{z-index:5}
+#actions .act{-webkit-tap-highlight-color:transparent}
+/* TYPE L では右側スティックとセリフの重なりを避け、セリフを少し上へ。 */
+#field[data-move-side="right"] #dialog{bottom:clamp(234px,29vh,272px)}
+
 </style></head><body><div id="app"><div id="field">
   <canvas id="screen"></canvas>
 
@@ -384,14 +438,14 @@ html,body{background:var(--ui-ink);color:var(--ui-text)}
   <div id="overlay"></div>
 </div>
 <div id="ctrl">
-  <!-- 04 / 片側透明ドラッグ移動 ＋ 反対側のA/D/S（TYPE R / TYPE L 切替）。 -->
+  <!-- 04 / 固定スティック（拡大した透明タッチ判定）＋ 反対側のA/D/S。 -->
   <div id="actions">
     <button id="fire" class="act" type="button" aria-label="A：攻撃" title="A：攻撃"><span class="actionGlyph" aria-hidden="true"></span><span class="sr-only" id="aLabel">攻撃</span><span class="cdReadout" id="aCool"></span></button>
     <button id="def" class="act" type="button" aria-label="D：防御・回避" title="D：防御・回避"><span class="actionGlyph" aria-hidden="true"></span><span class="sr-only" id="dLabel">防御</span><span class="cdReadout" id="dCool"></span></button>
     <button id="special" class="act" type="button" aria-label="S：特殊" title="S：特殊"><span class="actionGlyph" aria-hidden="true"></span><span class="sr-only" id="sLabel">特殊</span><span class="cdReadout" id="sCool"></span></button>
   </div>
-  <div id="stick"><div id="nub"></div></div>
-  <div id="clabel">画面ドラッグ：移動・向き</div>
+  <div id="stick" role="application" aria-label="移動用固定スティック"><div id="nub"></div></div>
+  <div id="clabel">固定スティック：移動・向き</div>
 </div></div><script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),canvas=$('#screen'),ctx=canvas.getContext('2d'),overlay=$('#overlay');
@@ -410,8 +464,8 @@ try{
 try{
   const savedStick=JSON.parse(localStorage.getItem(STICK_SETTINGS_KEY)||'null');
   if(savedStick&&Number.isFinite(savedStick.xPct)&&Number.isFinite(savedStick.yPct)){
-    stickConfig.xPct=clamp(savedStick.xPct,10,32);
-    stickConfig.yPct=clamp(savedStick.yPct,62,88);
+    stickConfig.xPct=Math.max(10,Math.min(32,savedStick.xPct));
+    stickConfig.yPct=Math.max(62,Math.min(88,savedStick.yPct));
   }
 }catch{}
 function saveStickConfig(partial={}){
@@ -428,8 +482,14 @@ function updateStickLayout(){
   const rect=ctrl.getBoundingClientRect();
   const xRatio=stickConfig.xPct/100;
   const yRatio=stickConfig.yPct/100;
-  const cx=controlType==='R'?rect.width*xRatio:rect.width*(1-xRatio);
-  const cy=rect.height*yRatio;
+  // 見た目の円形リングが画面端で欠けないよう、実際の位置は安全範囲に補正。
+  const visual=$('#stick');
+  const visualRadius=(parseFloat(getComputedStyle(visual).getPropertyValue('--stick-visual-size')) ||
+    Math.min(108,Math.max(98,rect.width*.28)))/2;
+  const edge=visualRadius+7;
+  const requestedX=controlType==='R'?rect.width*xRatio:rect.width*(1-xRatio);
+  const cx=Math.max(edge,Math.min(rect.width-edge,requestedX));
+  const cy=Math.max(edge,Math.min(rect.height-edge,rect.height*yRatio));
   ctrl.style.setProperty('--stick-x',cx+'px');
   ctrl.style.setProperty('--stick-y',cy+'px');
   updateStickVisual();
@@ -563,10 +623,10 @@ function stageDrawing(X,Y,scale){
 // 1. キャラクター定義：HP・移動速度・射程・射角をここで調整します
 // ============================================================
 const models={
- sylvia:{name:'シルヴィア',hp:130,speed:270,range:265,arc:60,rate:.46,dmg:23,def:'ガード',s:'ワイドバースト',desc:'堅実型・任意解除ガード／広範囲扇形S'},
- lisa:{name:'リサ',hp:100,speed:355,range:195,arc:75,rate:.20,dmg:12,def:'回避',s:'ピンポイントブレイク',desc:'高機動型・回避／狭角強攻撃S'},
- ayame:{name:'アヤメ',hp:85,speed:205,range:425,arc:45,rate:.83,dmg:47,def:'加速',s:'ヘヴィブラスト',desc:'遠距離重火力・制圧追尾弾A／加速D・超広域S'},
- dorothy:{name:'ドロシー',hp:110,speed:290,range:185,arc:76,rate:.43,dmg:5,def:'回避',s:'オーバーロード',desc:'通常時は使い魔2機で戦闘／覚醒時は本人が突撃'}
+ sylvia:{name:'シルヴィア',hp:130,speed:330,range:265,arc:60,rate:.46,dmg:23,def:'ガード',s:'ワイドバースト',desc:'堅実型・任意解除ガード／広範囲扇形S'},
+ lisa:{name:'リサ',hp:100,speed:375,range:195,arc:75,rate:.20,dmg:12,def:'回避',s:'ピンポイントブレイク',desc:'高機動型・回避／狭角強攻撃S'},
+ ayame:{name:'アヤメ',hp:85,speed:310,range:425,arc:45,rate:.83,dmg:47,def:'加速',s:'ヘヴィブラスト',desc:'遠距離重火力・制圧追尾弾A／加速D・超広域S'},
+ dorothy:{name:'ドロシー',hp:110,speed:335,range:185,arc:76,rate:.43,dmg:5,def:'回避',s:'オーバーロード',desc:'通常時は使い魔2機で戦闘／覚醒時は本人が突撃'}
 };
 const lines={
  sylvia:{start:'状況確認。落ち着いて制圧するわ。',wave:'次の敵群を確認。隊列を崩すわ。',break:'今よ、畳みかける！',hurt:'っ……立て直す！',special:'前方、まとめて突破する！',boss:'大型反応！ 正面から受け止める！'},
@@ -580,12 +640,12 @@ function ranksHTML(){return `<div class="panel"><b>TOP 5 / STAGE 01</b>${ranks.l
 // ============================================================
 // 2. 画面遷移：タイトル・設定画面・戦闘開始
 // ============================================================
-function title(){phase='title';paused=false;voiceT=0;dialogQueue=[];dialogPriority=0;dash=null;dodgeOrigin=null;dodgeClaims.clear();$('#dialog').classList.add('hide');$('#portrait').classList.remove('speaking');$('#pause').classList.add('hide');overlay.classList.remove('hide');overlay.innerHTML=`<small>v0.30 / FIXED STICK</small><h1>BREAK VECTOR</h1><p>STAGE 01：広場 → 障害物のある回廊 → ボスエリア。移動と射線、位置取りの変化を試す3エリア構成です。ステージ進行と4機の性能はv0.28を維持。固定表示の仮想スティックと左右分離アクションの操作UIを試せます。</p><h2>キャラクター選択</h2><div class="crafts">${Object.entries(models).map(([id,c])=>`<button class="craft" data-unit="${id}"><b>${c.name}</b><br>${c.desc}<br>HP ${c.hp} / 速度 ${c.speed}<br>射程 ${c.range} / 射角 ${c.arc+'°'}</button>`).join('')}</div><div class="panel">AREA 1 広場：雑魚5機 → AREA 2 遮蔽回廊：雑魚6機 → AREA 3 ボス広場：ボス1機。敵全滅でゲートが開き、上へ進むと次のエリア開始。残り敵数は未出現分も含みます。<br>固定表示の仮想スティックで移動・向き。反対側のA/D/Sでアクション。通常射撃は扇形内で自動（ドロシーの通常時は射撃なし）。<br>シルヴィア：A強撃・Dガード（移動で解除）・S広角砲撃<br>リサ：A連続斬撃・D移動回避・S狭角重撃<br>アヤメ：A減速・ノックバック追尾弾・D一時加速・S広域砲撃<br>ドロシー：通常A使い魔召喚（最大2機、自律攻撃）・D回避／S覚醒9秒中は本人のA高速貫通突撃・D広域攻撃。召喚済み使い魔は覚醒中も残る<br>PC：WASD/矢印移動、J=A、K=D、L=S</div>${ranksHTML()}<button id="settings" class="settingChoice">⚙ 操作設定（TYPE ${controlType}：${controlType==='R'?'左移動 / 右アクション':'右移動 / 左アクション'} / 固定スティック）</button><button id="start" class="primary">戦闘開始</button>`;document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{selected=b.dataset.unit;document.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('selected',x.dataset.unit===selected))});$(`[data-unit="${selected}"]`).classList.add('selected');$('#start').onclick=start;$('#settings').onclick=settingsScreen}
+function title(){phase='title';paused=false;voiceT=0;dialogQueue=[];dialogPriority=0;dash=null;dodgeOrigin=null;dodgeClaims.clear();$('#dialog').classList.add('hide');$('#portrait').classList.remove('speaking');$('#pause').classList.add('hide');overlay.classList.remove('hide');overlay.innerHTML=`<small>v0.31 / INPUT & PACE</small><h1>BREAK VECTOR</h1><p>STAGE 01：広場 → 障害物のある回廊 → ボスエリア。移動と射線、位置取りの変化を試す3エリア構成です。ステージ構成と攻撃・防御アクションはv0.30を維持。長押し対策と移動速度の調整を試せます。</p><h2>キャラクター選択</h2><div class="crafts">${Object.entries(models).map(([id,c])=>`<button class="craft" data-unit="${id}"><b>${c.name}</b><br>${c.desc}<br>HP ${c.hp} / 速度 ${c.speed}<br>射程 ${c.range} / 射角 ${c.arc+'°'}</button>`).join('')}</div><div class="panel">AREA 1 広場：雑魚5機 → AREA 2 遮蔽回廊：雑魚6機 → AREA 3 ボス広場：ボス1機。敵全滅でゲートが開き、上へ進むと次のエリア開始。残り敵数は未出現分も含みます。<br>固定表示の仮想スティックで移動・向き。反対側のA/D/Sでアクション。通常射撃は扇形内で自動（ドロシーの通常時は射撃なし）。<br>シルヴィア：A強撃・Dガード（移動で解除）・S広角砲撃<br>リサ：A連続斬撃・D移動回避・S狭角重撃<br>アヤメ：A減速・ノックバック追尾弾・D一時加速・S広域砲撃<br>ドロシー：通常A使い魔召喚（最大2機、自律攻撃）・D回避／S覚醒9秒中は本人のA高速貫通突撃・D広域攻撃。召喚済み使い魔は覚醒中も残る<br>PC：WASD/矢印移動、J=A、K=D、L=S</div>${ranksHTML()}<button id="settings" class="settingChoice">⚙ 操作設定（TYPE ${controlType}：${controlType==='R'?'左移動 / 右アクション':'右移動 / 左アクション'} / 固定スティック）</button><button id="start" class="primary">戦闘開始</button>`;document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{selected=b.dataset.unit;document.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('selected',x.dataset.unit===selected))});$(`[data-unit="${selected}"]`).classList.add('selected');$('#start').onclick=start;$('#settings').onclick=settingsScreen}
 function settingsScreen(){
   phase='title';overlay.classList.remove('hide');
   const label=controlType==='R'?'左手移動・右手アクション':'右手移動・左手アクション';
   const previewLeft=controlType==='R'?stickConfig.xPct:(100-stickConfig.xPct);
-  overlay.innerHTML=`<small>CONTROL SETTINGS / v0.30</small>
+  overlay.innerHTML=`<small>CONTROL SETTINGS / v0.31</small>
     <h1>操作タイプ</h1>
     <p>移動は固定表示の仮想スティック、アクションは反対側のA / D / Sボタンです。TYPE Lは右手移動・左手アクション、TYPE Rはその左右反転です。</p>
     <div class="panel">
@@ -936,7 +996,7 @@ floatText(p.x,p.y-46,perfect?'JUST GUARD!':'GUARD!','#8bedf8',true);particlesAt(
   floatText(p.x,p.y-42,'INVINCIBLE','#b7e8ff');
  }
 }else{p.hp-=e.type==='boss'?30:wave===2?15:10;waveDamaged=true;combo=0;hitStreak=0;comboTime=0;hitFlash=.38;shake=8;floatText(p.x,p.y-35,'DAMAGE!','#ff9ba8',true);say(lines[selected].hurt,'hurt',2.8,3)}if(e.br>=100&&e.stun<=0){e.br=0;e.stun=2.55}if(p.hp<=0)finish(false)}
-function finish(win){phase='end';$('#pause').classList.add('hide');overlay.classList.remove('hide');const ok=win&&(ranks.length<5||score>ranks[ranks.length-1].score||score===ranks[ranks.length-1].score&&elapsed<ranks[ranks.length-1].time);overlay.innerHTML=`<small>STAGE 01 REPORT / v0.29</small><h1>${win?'MISSION CLEAR':'MISSION FAILED'}</h1><p>${selected.toUpperCase()} / STAGE 01 / ${wave} AREAS<br>スコア：<b>${score.toLocaleString()}</b> / 最大撃破コンボ：${maxCombo} / 最大HIT：${maxHitStreak}<br>タイム：<b>${fmt(elapsed)}</b></p>${ok?'<div class="panel">🏆 TOP 5入賞！ <input id="pilot" maxlength="12" placeholder="PILOT"> <button id="register">登録</button></div>':''}<div id="ranking">${ranksHTML()}</div><button id="retry" class="primary">再挑戦</button><button id="home">タイトルへ</button>`;$('#retry').onclick=start;$('#home').onclick=title;if(ok)$('#register').onclick=()=>{ranks.push({name:($('#pilot').value.trim()||'PILOT').slice(0,12),score,time:elapsed,unit:selected});ranks.sort((a,b)=>b.score-a.score||a.time-b.time);ranks=ranks.slice(0,5);try{localStorage.setItem(KEY,JSON.stringify(ranks))}catch{}$('#ranking').innerHTML=ranksHTML();$('#register').parentElement.remove()}}
+function finish(win){phase='end';$('#pause').classList.add('hide');overlay.classList.remove('hide');const ok=win&&(ranks.length<5||score>ranks[ranks.length-1].score||score===ranks[ranks.length-1].score&&elapsed<ranks[ranks.length-1].time);overlay.innerHTML=`<small>STAGE 01 REPORT / v0.31</small><h1>${win?'MISSION CLEAR':'MISSION FAILED'}</h1><p>${selected.toUpperCase()} / STAGE 01 / ${wave} AREAS<br>スコア：<b>${score.toLocaleString()}</b> / 最大撃破コンボ：${maxCombo} / 最大HIT：${maxHitStreak}<br>タイム：<b>${fmt(elapsed)}</b></p>${ok?'<div class="panel">🏆 TOP 5入賞！ <input id="pilot" maxlength="12" placeholder="PILOT"> <button id="register">登録</button></div>':''}<div id="ranking">${ranksHTML()}</div><button id="retry" class="primary">再挑戦</button><button id="home">タイトルへ</button>`;$('#retry').onclick=start;$('#home').onclick=title;if(ok)$('#register').onclick=()=>{ranks.push({name:($('#pilot').value.trim()||'PILOT').slice(0,12),score,time:elapsed,unit:selected});ranks.sort((a,b)=>b.score-a.score||a.time-b.time);ranks=ranks.slice(0,5);try{localStorage.setItem(KEY,JSON.stringify(ranks))}catch{}$('#ranking').innerHTML=ranksHTML();$('#register').parentElement.remove()}}
 
 // ============================================================
 // v0.28 / 仮のファンタジーアクションアイコン
@@ -1039,8 +1099,8 @@ function updateStickVisual(){
   const ctrl=$('#ctrl'), nub=$('#nub');
   if(!ctrl||!nub) return;
   const stick=$('#stick');
-  const size=stick.getBoundingClientRect().width||108;
-  const max=(size*.5)-((parseFloat(getComputedStyle(document.documentElement).fontSize)||16)*0.1)-24;
+  const displaySize=Math.min(108,Math.max(98,stick.getBoundingClientRect().width*.75));
+  const max=(displaySize/2)-23; // 可視リングの範囲内につまみを保持
   nub.style.transform=`translate(calc(-50% + ${joy.x*max}px), calc(-50% + ${joy.y*max}px))`;
   ctrl.classList.toggle('dragging',Math.hypot(joy.x,joy.y)>.01);
 }
@@ -1141,30 +1201,87 @@ if(hitFlash>0){ctx.fillStyle=`rgba(255,208,221,${hitFlash*.35})`;ctx.fillRect(0,
 if(scut>0){const t=scut/.62,col=scutType==='sylvia'?'#86e6f0':scutType==='lisa'?'#d0aaff':scutType==='ayame'?'#ffc48f':'#f1a7df',name=models[scutType].s.toUpperCase();ctx.fillStyle='#081522b9';ctx.fillRect(0,0,w,h);ctx.fillStyle='#16384eea';ctx.beginPath();ctx.moveTo(0,h*.22);ctx.lineTo(w,h*.15);ctx.lineTo(w,h*.36);ctx.lineTo(0,h*.42);ctx.closePath();ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=4;ctx.stroke();const key=scutType+'Cutin';if(imgs[key]?.ready){const im=imgs[key].im,iw=Math.min(w*.42,190),ih=h*.25;ctx.drawImage(im,9,h*.17,iw,ih)}else{ctx.font='900 52px system-ui';ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(models[scutType].name[0],24,h*.34)}ctx.fillStyle=col;ctx.textAlign='center';ctx.font='900 14px system-ui';ctx.fillText('SPECIAL ACTION',w*.5,h*.245);ctx.fillStyle='#fff';ctx.font='900 25px system-ui';ctx.fillText(name,w*.5,h*.29);ctx.fillStyle='#243e59';ctx.fillRect(w*.2,h*.77,w*.6,12);ctx.fillStyle=col;ctx.fillRect(w*.2,h*.77,w*.6*(1-t),12);ctx.font='bold 12px system-ui';ctx.fillText('CHARGING',w*.5,h*.75)}ctx.restore()}
 function frame(ms){const dt=last?Math.min(.035,(ms-last)/1000):0;last=ms;tick(dt);draw();requestAnimationFrame(frame)}
 // ============================================================
-// 8. 入力：左右独立 / 固定表示の仮想スティック
-// スティック中心は固定。触れている間だけつまみが移動します。
+// 8. 入力：長押し・文字選択に強い固定スティック (v0.31)
+// iOS Safari は touch イベントを優先。ブラウザ標準の長押しと
+// ポインタキャンセルによる意図しない操作停止を避ける。
+// マウス／ペンの操作は PointerEvent で処理する。
 // ============================================================
-function dragToJoy(ev){
-  const stick=$('#stick'), rect=stick.getBoundingClientRect();
-  const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
-  const dx=ev.clientX-cx,dy=ev.clientY-cy,l=Math.hypot(dx,dy)||1;
-  const strength=Math.min(1,l/(rect.width*.34));
-  joy={x:dx/l*strength,y:dy/l*strength};
+let activeMove=null; // {kind:'touch'|'pointer',id}
+function dragToJoy(point){
+  const rect=$('#stick').getBoundingClientRect();
+  const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+  const dx=point.clientX-cx,dy=point.clientY-cy;
+  const len=Math.hypot(dx,dy);
+  // 親指を最大およそ38px動かすと最高速。小さな入力にも連続的に反応。
+  const deadzone=7,fullSpeed=38;
+  const strength=len<=deadzone?0:Math.min(1,(len-deadzone)/(fullSpeed-deadzone));
+  joy=len?{x:dx/len*strength,y:dy/len*strength}:{x:0,y:0};
   updateStickVisual();
 }
-function resetDrag(){movePointerId=null;joy={x:0,y:0};updateStickVisual()}
-function startStickDrag(ev){
-  if(phase!=='play'||paused||movePointerId!==null)return;
-  movePointerId=ev.pointerId;
-  try{$('#stick').setPointerCapture(ev.pointerId)}catch{}
-  dragToJoy(ev);
+function resetDrag(){
+  activeMove=null;
+  movePointerId=null; // 旧変数は互換のため残す
+  joy={x:0,y:0};
+  updateStickVisual();
+}
+function startMove(kind,id,point){
+  if(phase!=='play'||paused||activeMove)return false;
+  activeMove={kind,id};
+  movePointerId=id;
+  dragToJoy(point);
+  return true;
+}
+// touchstart を preventDefault することで、長押しの文字選択や
+// コンテキストメニューが開く契機を抑止する。passive:false が必須。
+const stickEl=$('#stick');
+stickEl.addEventListener('touchstart',ev=>{
+  if(phase!=='play'||paused)return;
+  if(!activeMove&&ev.changedTouches.length){
+    const t=ev.changedTouches[0];
+    startMove('touch',t.identifier,t);
+  }
   ev.preventDefault();
+},{passive:false});
+stickEl.addEventListener('touchmove',ev=>{
+  if(!activeMove||activeMove.kind!=='touch')return;
+  for(const t of ev.changedTouches){
+    if(t.identifier===activeMove.id){dragToJoy(t);break;}
+  }
+  ev.preventDefault();
+},{passive:false});
+for(const name of ['touchend','touchcancel']){
+  stickEl.addEventListener(name,ev=>{
+    if(!activeMove||activeMove.kind!=='touch')return;
+    for(const t of ev.changedTouches){
+      if(t.identifier===activeMove.id){resetDrag();break;}
+    }
+    ev.preventDefault();
+  },{passive:false});
 }
-$('#stick').addEventListener('pointerdown',startStickDrag);
-$('#stick').addEventListener('pointermove',ev=>{if(movePointerId===ev.pointerId)dragToJoy(ev)});
+// タッチ端末では上記の touch 経路を使用するため二重登録しない。
+stickEl.addEventListener('pointerdown',ev=>{
+  if(ev.pointerType==='touch'||(ev.button!==0&&ev.pointerType==='mouse'))return;
+  if(!startMove('pointer',ev.pointerId,ev))return;
+  try{stickEl.setPointerCapture(ev.pointerId)}catch{}
+  ev.preventDefault();
+});
+stickEl.addEventListener('pointermove',ev=>{
+  if(activeMove?.kind==='pointer'&&activeMove.id===ev.pointerId)dragToJoy(ev);
+});
 for(const name of ['pointerup','pointercancel','lostpointercapture']){
-  $('#stick').addEventListener(name,ev=>{if(movePointerId===ev.pointerId)resetDrag()});
+  stickEl.addEventListener(name,ev=>{
+    if(activeMove?.kind==='pointer'&&activeMove.id===ev.pointerId)resetDrag();
+  });
 }
+// ゲーム画面での文字選択・長押しメニューを限定的に抑止。
+// 設定画面のスライダー／入力・ブラウザのUIには干渉しない。
+for(const eventName of ['contextmenu','selectstart','dragstart']){
+  document.addEventListener(eventName,ev=>{
+    if(phase!=='play')return;
+    if($('#ctrl').contains(ev.target)||$('#field').contains(ev.target))ev.preventDefault();
+  });
+}
+window.addEventListener('blur',()=>{if(activeMove)resetDrag()});
 function bindActionButton(selector,act){
   const btn=$(selector);
   btn.addEventListener('pointerdown',ev=>{
