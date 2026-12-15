@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>BREAK VECTOR v0.31 — INPUT & PACE</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>BREAK VECTOR v0.32 — TACTICAL FLOW</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#07111e;color:#e5f5ff;font:14px system-ui,-apple-system,sans-serif}button,input{font:inherit}button{cursor:pointer;touch-action:none}#app{max-width:560px;margin:auto;height:100dvh;padding:calc(5px + env(safe-area-inset-top)) 6px calc(4px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:0;position:relative}#field{position:relative;min-height:0;flex:1;border-radius:12px;border:1px solid #3a617e;overflow:hidden;background:#0e253a}canvas{width:100%;height:100%;display:block;touch-action:none}#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;pointer-events:none;text-shadow:0 2px 5px #001}#hud .meter{height:7px;border-radius:5px;overflow:hidden;background:#314157;margin:4px 0 3px;width:116px}#hud i{display:block;height:100%;width:100%;background:#74e4ce}#hud small{font-size:10px;color:#b0d0dd}#hudRight{text-align:right}#hudRight .meter{margin-left:auto}#bossHp{background:#f28aa0!important}#bossBreak{background:#efcb76!important}#scoreBar{position:absolute;left:8px;bottom:96px;right:8px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;text-shadow:0 2px 5px #001;font-weight:800;font-size:12px}#scoreBar b{font-size:19px;color:#fff1b1;display:block}#scoreBar em{font-style:normal;color:#f5c86b}#pause{position:absolute;right:8px;top:66px;z-index:2;background:#1a3851;border:1px solid #83a4c6;color:#fff;border-radius:6px;padding:5px;font-size:11px}#pause.hide{display:none}#ctrl{--control-x:50%;position:absolute;inset:0;z-index:3;pointer-events:none;touch-action:none}#actions{position:absolute;left:clamp(119px,var(--control-x),calc(100% - 119px));bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:14px;align-items:center;pointer-events:auto}.act{width:65px;height:65px;border:2px solid #b2d6ec;border-radius:50%;color:white;background:#357691;font-weight:900;white-space:nowrap}.act:disabled{opacity:.48}#def{width:77px;height:77px;background:#427c78;border-color:#a7f0e4}#def.warn{box-shadow:0 0 0 3px #f8a885,0 0 15px #ff7487}#special{background:#795982;border-color:#e4bded}#stick{display:none}#nub{display:none}#clabel{position:absolute;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));text-align:center;font-size:10px;color:#b0cadd;pointer-events:none;text-shadow:0 2px 5px #001}#overlay{position:absolute;inset:0;z-index:5;background:#061626f5;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:10px}#overlay.hide{display:none}h1{font-size:26px;color:#87e9e8;margin:0}h2{font-size:15px;margin:5px 0 0}p{font-size:13px;color:#d1e1ed;line-height:1.65;margin:0}.panel{border:1px solid #426784;background:#122c43;border-radius:10px;padding:10px;font-size:12px;line-height:1.7}.crafts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.craft{background:#183349;border:1px solid #4e7990;color:#e9f8ff;text-align:left;padding:10px;border-radius:8px;font-size:12px;line-height:1.6}.craft.selected{border:2px solid #7be4e6;background:#22516a}.settingChoice{min-width:79px;background:#183349;border:1px solid #537f95;border-radius:8px;color:#ecfbff;padding:11px 8px}.settingChoice.selected{border:2px solid #79e2d6;background:#21566a}.settingsActions{display:flex;gap:8px;justify-content:space-around;flex-wrap:wrap}.settingPreview{height:90px;position:relative;border:1px solid #51758d;border-radius:9px;background:#0e2035;overflow:hidden}.settingPreview::before{content:"A       D       S";position:absolute;left:clamp(119px,var(--preview-x),calc(100% - 119px));bottom:14px;transform:translateX(-50%);white-space:pre;font-size:17px;font-weight:900;color:#c5effa}.settingPreview::after{content:"DRAG";position:absolute;left:20px;top:33px;font-size:14px;font-weight:900;color:#a0e6f2;opacity:.8}.primary{border:0;border-radius:9px;background:#6ce0d5;color:#072d36;font-weight:900;padding:12px}.rankrow{display:grid;grid-template-columns:23px 1fr auto;gap:5px;border-bottom:1px solid #37516a;padding:4px 0}input{max-width:60%;background:#11293e;border:1px solid #8bb1ca;border-radius:6px;padding:8px;color:white}@media(max-width:385px){#actions{gap:9px}.act{width:60px;height:60px}#def{width:71px;height:71px}#scoreBar{bottom:92px}#clabel{bottom:calc(90px + env(safe-area-inset-bottom))}}
 #hud .leftHud{display:flex;align-items:flex-start;gap:6px}#hud .lifeHud{min-width:0}#portrait{height:60px;width:52px;min-width:52px;border:1px solid #8bc6d8;border-radius:7px;background:linear-gradient(140deg,#234d68,#15334b);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 9px #07131eaa}#portrait img{width:100%;height:100%;object-fit:cover}#portraitFallback{font-size:28px;color:#d6faff;font-weight:900}#hud .meter{width:92px}#dialog{position:absolute;bottom:205px;left:8px;right:8px;z-index:2;background:#061727e8;border-left:3px solid #83d8e6;border-radius:5px;padding:7px 10px;display:flex;flex-direction:column;gap:2px;pointer-events:none;box-shadow:0 2px 14px #0008}#dialog.hide{display:none}#dialog strong{font-size:10px;color:#8de8f1}#dialog span{font-size:12px;color:#edf8ff;text-shadow:0 1px 2px black}#actions .act span{font-size:11px}#special.activeMode{border-color:#ffe7a4;background:#a16a31;box-shadow:0 0 14px #ffd07d66}@media(max-width:385px){#portrait{height:50px;width:43px;min-width:43px}#hud .meter{width:79px}}
 
@@ -405,6 +405,23 @@ html,body,#app{overscroll-behavior:none}
 /* TYPE L では右側スティックとセリフの重なりを避け、セリフを少し上へ。 */
 #field[data-move-side="right"] #dialog{bottom:clamp(234px,29vh,272px)}
 
+
+/* ================================================================
+ * v0.32 TACTICAL FLOW — アクション群を左右それぞれ画面中央寄りへ。
+ * TYPE L: 画面左端から約 24〜32px ／ TYPE R: 右端から同量。
+ * 長押し無効化は v0.31 のまま保持し、設定画面は選択可能。
+ * ================================================================ */
+#ctrl[data-control-type="L"] #actions{left:clamp(20px,7.6vw,32px);right:auto}
+#ctrl[data-control-type="R"] #actions{right:clamp(20px,7.6vw,32px);left:auto}
+#ctrl{--stick-hit-size:clamp(124px,36vw,146px)}
+/* スティックの表示サイズは個人設定。判定は表示外径+約38px。 */
+#stick::before{width:var(--stick-visual-size);height:var(--stick-visual-size)}
+#overlay .sliderRow{grid-template-columns:90px 1fr auto}
+#overlay .settingsGroupTitle{font-size:12px;color:#E6E2FC;font-weight:800;margin:12px 0 5px}
+#overlay .settingsHint{font-size:11px;line-height:1.6;color:#D2DFF5}
+#actions .act.counter-ready{border-color:#F2C14E;box-shadow:0 0 0 3px #f2c14e66,0 3px 15px #f2c14e50}
+#actions .act.counter-ready::after{background:conic-gradient(#F2C14E 100%,#243f66 0)}
+
 </style></head><body><div id="app"><div id="field">
   <canvas id="screen"></canvas>
 
@@ -451,11 +468,11 @@ html,body,#app{overscroll-behavior:none}
 const $=s=>document.querySelector(s),canvas=$('#screen'),ctx=canvas.getContext('2d'),overlay=$('#overlay');
 // v0.29: 移動とアクションの手を分離する2タイプ制。
 // TYPE R: 左手で移動し、右手でアクション（標準）。TYPE L: その左右反転。
-const KEY='break-vector-route-score-v1',OLD='break-vector-clear-time-v1',WORLD={w:2200,h:4400};
+const KEY='break-vector-route-score-v032',OLD='break-vector-clear-time-v1',WORLD={w:2200,h:4400};
 const SETTINGS_KEY='break-vector-control-side-v2';
 const STICK_SETTINGS_KEY='break-vector-stick-fixed-v1';
 let controlType='L';
-let stickConfig={xPct:18,yPct:81};
+let stickConfig={xPct:18,yPct:81,sizePx:104,fullSpeedPx:38};
 try{
   const saved=localStorage.getItem(SETTINGS_KEY);
   if(saved==='R'||saved==='L')controlType=saved;
@@ -466,12 +483,16 @@ try{
   if(savedStick&&Number.isFinite(savedStick.xPct)&&Number.isFinite(savedStick.yPct)){
     stickConfig.xPct=Math.max(10,Math.min(32,savedStick.xPct));
     stickConfig.yPct=Math.max(62,Math.min(88,savedStick.yPct));
+    if(Number.isFinite(savedStick.sizePx))stickConfig.sizePx=clamp(savedStick.sizePx,92,118);
+    if(Number.isFinite(savedStick.fullSpeedPx))stickConfig.fullSpeedPx=clamp(savedStick.fullSpeedPx,29,52);
   }
 }catch{}
 function saveStickConfig(partial={}){
   stickConfig={
     xPct:clamp(Number.isFinite(+partial.xPct)?+partial.xPct:stickConfig.xPct,10,32),
-    yPct:clamp(Number.isFinite(+partial.yPct)?+partial.yPct:stickConfig.yPct,62,88)
+    yPct:clamp(Number.isFinite(+partial.yPct)?+partial.yPct:stickConfig.yPct,62,88),
+    sizePx:clamp(Number.isFinite(+partial.sizePx)?+partial.sizePx:stickConfig.sizePx,92,118),
+    fullSpeedPx:clamp(Number.isFinite(+partial.fullSpeedPx)?+partial.fullSpeedPx:stickConfig.fullSpeedPx,29,52)
   };
   updateStickLayout();
   try{localStorage.setItem(STICK_SETTINGS_KEY,JSON.stringify(stickConfig))}catch{}
@@ -480,15 +501,24 @@ function updateStickLayout(){
   const ctrl=$('#ctrl');
   if(!ctrl) return;
   const rect=ctrl.getBoundingClientRect();
+  ctrl.style.setProperty('--stick-visual-size',stickConfig.sizePx+'px');
+  ctrl.style.setProperty('--stick-nub',Math.round(stickConfig.sizePx*.41)+'px');
+  ctrl.style.setProperty('--stick-hit-size',(stickConfig.sizePx+38)+'px');
   const xRatio=stickConfig.xPct/100;
   const yRatio=stickConfig.yPct/100;
   // 見た目の円形リングが画面端で欠けないよう、実際の位置は安全範囲に補正。
   const visual=$('#stick');
-  const visualRadius=(parseFloat(getComputedStyle(visual).getPropertyValue('--stick-visual-size')) ||
-    Math.min(108,Math.max(98,rect.width*.28)))/2;
+  const visualRadius=stickConfig.sizePx/2;
   const edge=visualRadius+7;
   const requestedX=controlType==='R'?rect.width*xRatio:rect.width*(1-xRatio);
-  const cx=Math.max(edge,Math.min(rect.width-edge,requestedX));
+  // 最も内寄りの設定でも、ボタン群とタッチ判定を重ねない。
+  // 中央へ移動したボタン群の端から、スティック判定半径+8pxを確保する。
+  const actionRect=$('#actions').getBoundingClientRect();
+  const hitRadius=(stickConfig.sizePx+38)/2;
+  const actionLeft=actionRect.left-rect.left,actionRight=actionRect.right-rect.left;
+  const safeMin=controlType==='L'?actionRight+hitRadius+8:edge;
+  const safeMax=controlType==='R'?actionLeft-hitRadius-8:rect.width-edge;
+  const cx=clamp(requestedX,Math.max(edge,safeMin),Math.min(rect.width-edge,safeMax));
   const cy=Math.max(edge,Math.min(rect.height-edge,rect.height*yRatio));
   ctrl.style.setProperty('--stick-x',cx+'px');
   ctrl.style.setProperty('--stick-y',cy+'px');
@@ -516,6 +546,42 @@ for(const id of ['sylvia','lisa','ayame','dorothy'])for(const face of ['normal',
 const imgs={};Object.entries(ASSETS).forEach(([key,url])=>{const im=new Image();imgs[key]={im,ready:false};im.onload=()=>{imgs[key].ready=true;if(key===`${selected}_${faceState}`&&phase==='play'){prevPortrait='';setPortrait(faceState)}};im.onerror=()=>imgs[key].ready=false;im.src=url});
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),rand=(a,b)=>a+Math.random()*(b-a),dst=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),adiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),fmt=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${(t%60).toFixed(2).padStart(5,'0')}`,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ============================================================
+// v0.32 演出／統計。外部音声ファイルなし（短い合成効果音）。
+// サウンドはオプション。音声デバイスやSafari制約で無音でも戦闘は続く。
+// ============================================================
+const SFX_KEY='break-vector-sfx-v1';
+const SCUT_DURATION=.42,SCUT_FIRE_AT=.13;
+const MAX_CONCURRENT_ENEMIES=4;
+let soundOn=true,soundContext=null,lastSfxAt=-999,hitStop=0,counterWindow=0,counterTargetId=null;
+let battleStats=null;
+try{const v=localStorage.getItem(SFX_KEY);if(v!==null)soundOn=v==='on'}catch{}
+function saveSoundSetting(on){soundOn=!!on;try{localStorage.setItem(SFX_KEY,soundOn?'on':'off')}catch{}}
+function playSfx(type){
+  if(!soundOn)return;
+  const now=performance.now();if(now-lastSfxAt<70)return;lastSfxAt=now;
+  try{
+    const AudioType=window.AudioContext||window.webkitAudioContext;
+    if(!AudioType)return;
+    if(!soundContext)soundContext=new AudioType();
+    if(soundContext.state==='suspended')soundContext.resume().catch(()=>{});
+    const osc=soundContext.createOscillator(),gain=soundContext.createGain(),t=soundContext.currentTime;
+    const kind={a:[380,175,.09],guard:[220,470,.12],evade:[580,760,.08],break:[500,210,.15],s:[225,690,.17],hit:[340,235,.07]}[type]||[360,230,.07];
+    osc.type=type==='break'||type==='s'?'triangle':'sine';
+    osc.frequency.setValueAtTime(kind[0],t);osc.frequency.exponentialRampToValueAtTime(kind[1],t+kind[2]);
+    gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.018,t+.008);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+kind[2]);
+    osc.connect(gain);gain.connect(soundContext.destination);osc.start(t);osc.stop(t+kind[2]+.01);
+  }catch{}
+}
+function blankStats(){return {auto:0,action:0,special:0,familiar:0,taken:0,a:0,d:0,s:0,breaks:0,knockback:0,just:0,elapsed:0}}
+function statsHTML(){
+ const s=battleStats||blankStats();
+ return `<div class="panel"><b>COMBAT REPORT / 戦闘分析</b><br>
+ 与ダメージ：自動 ${s.auto} / A・D ${s.action} / S ${s.special} / 使い魔 ${s.familiar}<br>
+ 被ダメージ：${s.taken}　ブレイク：${s.breaks}　ノックバック：${s.knockback}<br>
+ アクション使用：A ${s.a}回 / D ${s.d}回 / S ${s.s}回　ジャスト防御・回避：${s.just}回</div>`;
+}
+// ============================================================
 // v0.27 ルート型ステージ：エリア／接続通路／障害物／通過判定
 // バトルエリア内は広く、通路では戦闘を発生させない構成。
 // 座標はワールド座標（画面ピクセルではありません）。
@@ -530,8 +596,8 @@ const STAGE={
  ],
  rooms:[
   {id:1,name:'広場',rect:0,total:5,enterY:99999,gateY:3100},
-  {id:2,name:'遮蔽回廊',rect:2,total:6,enterY:2590,gateY:1840},
-  {id:3,name:'ボス広場',rect:4,total:1,enterY:1200,gateY:null}
+  {id:2,name:'遮蔽回廊',rect:2,total:6,enterY:2715,gateY:1840},
+  {id:3,name:'ボス広場',rect:4,total:1,enterY:1360,gateY:null}
  ],
  // 通路中央を塞がない障害物。回り込み・長射程・使い魔を比較する。
  blocks:[
@@ -640,12 +706,12 @@ function ranksHTML(){return `<div class="panel"><b>TOP 5 / STAGE 01</b>${ranks.l
 // ============================================================
 // 2. 画面遷移：タイトル・設定画面・戦闘開始
 // ============================================================
-function title(){phase='title';paused=false;voiceT=0;dialogQueue=[];dialogPriority=0;dash=null;dodgeOrigin=null;dodgeClaims.clear();$('#dialog').classList.add('hide');$('#portrait').classList.remove('speaking');$('#pause').classList.add('hide');overlay.classList.remove('hide');overlay.innerHTML=`<small>v0.31 / INPUT & PACE</small><h1>BREAK VECTOR</h1><p>STAGE 01：広場 → 障害物のある回廊 → ボスエリア。移動と射線、位置取りの変化を試す3エリア構成です。ステージ構成と攻撃・防御アクションはv0.30を維持。長押し対策と移動速度の調整を試せます。</p><h2>キャラクター選択</h2><div class="crafts">${Object.entries(models).map(([id,c])=>`<button class="craft" data-unit="${id}"><b>${c.name}</b><br>${c.desc}<br>HP ${c.hp} / 速度 ${c.speed}<br>射程 ${c.range} / 射角 ${c.arc+'°'}</button>`).join('')}</div><div class="panel">AREA 1 広場：雑魚5機 → AREA 2 遮蔽回廊：雑魚6機 → AREA 3 ボス広場：ボス1機。敵全滅でゲートが開き、上へ進むと次のエリア開始。残り敵数は未出現分も含みます。<br>固定表示の仮想スティックで移動・向き。反対側のA/D/Sでアクション。通常射撃は扇形内で自動（ドロシーの通常時は射撃なし）。<br>シルヴィア：A強撃・Dガード（移動で解除）・S広角砲撃<br>リサ：A連続斬撃・D移動回避・S狭角重撃<br>アヤメ：A減速・ノックバック追尾弾・D一時加速・S広域砲撃<br>ドロシー：通常A使い魔召喚（最大2機、自律攻撃）・D回避／S覚醒9秒中は本人のA高速貫通突撃・D広域攻撃。召喚済み使い魔は覚醒中も残る<br>PC：WASD/矢印移動、J=A、K=D、L=S</div>${ranksHTML()}<button id="settings" class="settingChoice">⚙ 操作設定（TYPE ${controlType}：${controlType==='R'?'左移動 / 右アクション':'右移動 / 左アクション'} / 固定スティック）</button><button id="start" class="primary">戦闘開始</button>`;document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{selected=b.dataset.unit;document.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('selected',x.dataset.unit===selected))});$(`[data-unit="${selected}"]`).classList.add('selected');$('#start').onclick=start;$('#settings').onclick=settingsScreen}
+function title(){phase='title';paused=false;voiceT=0;dialogQueue=[];dialogPriority=0;dash=null;dodgeOrigin=null;dodgeClaims.clear();$('#dialog').classList.add('hide');$('#portrait').classList.remove('speaking');$('#pause').classList.add('hide');overlay.classList.remove('hide');overlay.innerHTML=`<small>v0.32 / TACTICAL FLOW</small><h1>BREAK VECTOR</h1><p>STAGE 01：広場 → 障害物のある回廊 → ボスエリア。移動と射線、位置取りの変化を試す3エリア構成です。ステージ構成と攻撃・防御アクションはv0.30を維持。移動・アクション操作と戦闘テンポ、キャラクターごとのA連携を調整した版です。</p><h2>キャラクター選択</h2><div class="crafts">${Object.entries(models).map(([id,c])=>`<button class="craft" data-unit="${id}"><b>${c.name}</b><br>${c.desc}<br>HP ${c.hp} / 速度 ${c.speed}<br>射程 ${c.range} / 射角 ${c.arc+'°'}</button>`).join('')}</div><div class="panel">AREA 1 広場：雑魚5機 → AREA 2 遮蔽回廊：雑魚6機 → AREA 3 ボス広場：ボス1機。通常敵は最大4機同時出現。敵全滅でゲートが開き、上へ進むと次のエリア開始。残り敵数は未出現分も含みます。<br>固定表示の仮想スティックで移動・向き。反対側のA/D/Sでアクション。通常射撃は扇形内で自動（ドロシーの通常時は射撃なし）。<br>シルヴィア：ガード成功後はA反撃強化・S広角制圧<br>リサ：側背面からのA連撃で威力・再使用を強化・S狭角重撃<br>アヤメ：A追尾弾＋周辺衝撃波と減速・D一時加速・S広域砲撃<br>ドロシー：通常A使い魔召喚（最大2機、自律攻撃）・D回避／S覚醒9秒中は本人のA高速貫通突撃・D広域攻撃。召喚済み使い魔は覚醒中も残る<br>PC：WASD/矢印移動、J=A、K=D、L=S</div>${ranksHTML()}<button id="settings" class="settingChoice">⚙ 操作設定（TYPE ${controlType}：${controlType==='R'?'左移動 / 右アクション':'右移動 / 左アクション'} / 固定スティック）</button><button id="start" class="primary">戦闘開始</button>`;overlay.scrollTop=0;document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{selected=b.dataset.unit;document.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('selected',x.dataset.unit===selected))});$(`[data-unit="${selected}"]`).classList.add('selected');$('#start').onclick=start;$('#settings').onclick=settingsScreen}
 function settingsScreen(){
   phase='title';overlay.classList.remove('hide');
   const label=controlType==='R'?'左手移動・右手アクション':'右手移動・左手アクション';
   const previewLeft=controlType==='R'?stickConfig.xPct:(100-stickConfig.xPct);
-  overlay.innerHTML=`<small>CONTROL SETTINGS / v0.31</small>
+  overlay.innerHTML=`<small>CONTROL SETTINGS / v0.32</small>
     <h1>操作タイプ</h1>
     <p>移動は固定表示の仮想スティック、アクションは反対側のA / D / Sボタンです。TYPE Lは右手移動・左手アクション、TYPE Rはその左右反転です。</p>
     <div class="panel">
@@ -659,29 +725,43 @@ function settingsScreen(){
       </div>
       <div class="sliderRow"><label for="stickX">横位置</label><input id="stickX" type="range" min="10" max="32" step="1" value="${stickConfig.xPct}"><output id="stickXOut">${stickConfig.xPct}%</output></div>
       <div class="sliderRow"><label for="stickY">縦位置</label><input id="stickY" type="range" min="62" max="88" step="1" value="${stickConfig.yPct}"><output id="stickYOut">${stickConfig.yPct}%</output></div>
+      <div class="settingsGroupTitle">スティックの操作感</div>
+      <div class="sliderRow"><label for="stickSize">外径</label><input id="stickSize" type="range" min="92" max="118" step="2" value="${stickConfig.sizePx}"><output id="stickSizeOut">${stickConfig.sizePx}px</output></div>
+      <div class="sliderRow"><label for="stickSense">最大入力まで</label><input id="stickSense" type="range" min="29" max="52" step="1" value="${stickConfig.fullSpeedPx}"><output id="stickSenseOut">${stickConfig.fullSpeedPx}px</output></div>
+      <div class="settingsHint">最大入力までの距離を短くすると、少しの親指の動きで最高速になります。デッドゾーンは7pxで固定。ボタンとの重なりを避けるため、スティック位置は安全範囲内に補正されます。</div>
+      <div class="settingsGroupTitle">演出</div>
+      <label class="settingsHint"><input id="soundToggle" type="checkbox" ${soundOn?'checked':''} style="width:auto;vertical-align:middle;margin-right:8px">アクション効果音を鳴らす（小音量）</label>
       <div class="miniNote">横位置は「移動側の外縁からどのくらい内側に置くか」を調整します。縦位置は下へ行くほど親指を添えやすくなります。</div>
       <div class="settingsActions" style="margin-top:8px"><button id="stickReset" class="settingChoice">位置を初期値へ戻す</button></div>
       <small>現在：TYPE ${controlType}（${label}） / スティック ${stickConfig.xPct}%・${stickConfig.yPct}%</small><br>
       <small>選択内容は自動保存されます。</small>
     </div>
     <button id="settingsBack" class="primary">タイトルへ戻る</button>`;
+  overlay.scrollTop=0;
   document.querySelectorAll('[data-control]').forEach(btn=>btn.onclick=()=>{saveControlType(btn.dataset.control);settingsScreen()});
   const stickX=$('#stickX'),stickY=$('#stickY'),stickXOut=$('#stickXOut'),stickYOut=$('#stickYOut'),preview=$('#previewStick');
+  const stickSize=$('#stickSize'),stickSense=$('#stickSense'),stickSizeOut=$('#stickSizeOut'),stickSenseOut=$('#stickSenseOut');
   const syncPreview=()=>{
     stickXOut.textContent=stickX.value+'%';
     stickYOut.textContent=stickY.value+'%';
     const px=controlType==='R'?Number(stickX.value):(100-Number(stickX.value));
     preview.style.left=px+'%';
     preview.style.top=stickY.value+'%';
-    saveStickConfig({xPct:+stickX.value,yPct:+stickY.value});
+    preview.style.width=preview.style.height=(+stickSize.value/104*66)+'px';
+    stickSizeOut.textContent=stickSize.value+'px';
+    stickSenseOut.textContent=stickSense.value+'px';
+    saveStickConfig({xPct:+stickX.value,yPct:+stickY.value,sizePx:+stickSize.value,fullSpeedPx:+stickSense.value});
   };
   stickX.oninput=syncPreview; stickY.oninput=syncPreview;
-  $('#stickReset').onclick=()=>{saveStickConfig({xPct:18,yPct:81}); settingsScreen()};
+  stickSize.oninput=syncPreview; stickSense.oninput=syncPreview;
+  preview.style.width=preview.style.height=(stickConfig.sizePx/104*66)+'px';
+  $('#soundToggle').onchange=ev=>saveSoundSetting(ev.target.checked);
+  $('#stickReset').onclick=()=>{saveStickConfig({xPct:18,yPct:81,sizePx:104,fullSpeedPx:38}); settingsScreen()};
   $('#settingsBack').onclick=title;
 }
-function start(){phase='play';paused=false;overlay.classList.add('hide');$('#pause').classList.remove('hide');$('#pause').textContent='一時停止';p={x:1100,y:3860,a:-Math.PI/2,hp:models[selected].hp,max:models[selected].hp,s:0};enemies=[];wave=0;areaState='battle';resetDrag();kills=spawned=total=score=combo=maxCombo=hitStreak=maxHitStreak=0;comboTime=elapsed=clock=shotCD=attackCD=defCD=guard=dodge=evadeMove=evadeVX=evadeVY=over=hitFlash=shake=noticeT=scut=phaseDelay=0;waveDamaged=false;boost=dorothyMode=skillCD=knockCD=reverseCD=voiceT=faceT=0;dialogQueue=[];dialogPriority=0;dash=null;dashTrails=[];knockTrails=[];seekers=[];drones=[];guardJust=false;dodgeOrigin=null;dodgeClaims.clear();faceState='normal';prevPortrait='';bullets=[];particles=[];texts=[];setPortrait('normal');enterArea(1);say(lines[selected].start,'normal',3.1,2);hud()}
+function start(){phase='play';paused=false;hitStop=0;counterWindow=0;counterTargetId=null;battleStats=blankStats();overlay.classList.add('hide');$('#pause').classList.remove('hide');$('#pause').textContent='一時停止';p={x:1100,y:3860,a:-Math.PI/2,hp:models[selected].hp,max:models[selected].hp,s:0};enemies=[];wave=0;areaState='battle';resetDrag();kills=spawned=total=score=combo=maxCombo=hitStreak=maxHitStreak=0;comboTime=elapsed=clock=shotCD=attackCD=defCD=guard=dodge=evadeMove=evadeVX=evadeVY=over=hitFlash=shake=noticeT=scut=phaseDelay=0;waveDamaged=false;boost=dorothyMode=skillCD=knockCD=reverseCD=voiceT=faceT=0;dialogQueue=[];dialogPriority=0;dash=null;dashTrails=[];knockTrails=[];seekers=[];drones=[];guardJust=false;dodgeOrigin=null;dodgeClaims.clear();faceState='normal';prevPortrait='';bullets=[];particles=[];texts=[];setPortrait('normal');enterArea(1);say(lines[selected].start,'normal',3.1,2);hud()}
 function fillSpawns(){
- const max=wave===3?1:3,room=STAGE.regions[STAGE.rooms[wave-1].rect];
+ const max=wave===3?1:MAX_CONCURRENT_ENEMIES,room=STAGE.regions[STAGE.rooms[wave-1].rect];
  while(enemies.length<max&&spawned<total){
   spawned++;
   const boss=wave===3,type=boss?'boss':wave===2&&spawned%2===0?'ranger':'grunt';
@@ -691,15 +771,15 @@ function fillSpawns(){
   else{
    let found=false;
    for(let tryNo=0;tryNo<85;tryNo++){
-    const angle=rand(0,Math.PI*2),d=rand(245,510);
+    const angle=rand(0,Math.PI*2),d=rand(210,410);
     const tx=clamp(p.x+Math.cos(angle)*d,room.x+100,room.x+room.w-100);
     const ty=clamp(p.y+Math.sin(angle)*d,room.y+100,room.y+room.h-100);
-    if(insideRoomRect(tx,ty,radius+35,room)&&!inObstacle(tx,ty,radius+30)&&Math.hypot(tx-p.x,ty-p.y)>180){x=tx;y=ty;found=true;break;}
+    if(insideRoomRect(tx,ty,radius+35,room)&&!inObstacle(tx,ty,radius+30)&&Math.hypot(tx-p.x,ty-p.y)>160){x=tx;y=ty;found=true;break;}
    }
    if(!found){x=room.x+room.w*.5+rand(-120,120);y=room.y+room.h*.5+rand(-100,100);}
   }
   const hp=boss?750:type==='ranger'?115:85;
-  enemies.push({id:wave*100+spawned,type,x,y,a:Math.atan2(p.y-y,p.x-x),hp,max:hp,br:0,stun:0,wind:0,attackCD:rand(2,3.3),dir:0,recover:0,shot:0,r:radius,move:rand(60,100),slow:0});
+  enemies.push({id:wave*100+spawned,type,x,y,a:Math.atan2(p.y-y,p.x-x),hp,max:hp,br:0,stun:0,wind:0,attackCD:rand(1.25,2.1),dir:0,recover:0,shot:0,r:radius,move:rand(75,120),slow:0});
  }
 }
 function particlesAt(x,y,c,n=12){for(let i=0;i<n;i++){let a=rand(-Math.PI,Math.PI),s=rand(50,220);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rand(.18,.55),max:.55,c})}}
@@ -708,9 +788,12 @@ function addScore(pts,x,y,label=''){const gain=Math.round(pts*(1+Math.min(combo,
 // ============================================================
 // 3. 戦闘判定：ヒット・ブレイク・コンボ・スコア
 // ============================================================
-function tagHit(target,base,br=6,sp=false,gaugeOverride=null){if(!target||target.hp<=0)return;const rel=Math.abs(adiff(Math.atan2(p.y-target.y,p.x-target.x),target.a)),mult=rel>Math.PI*2/3?1.5:rel>Math.PI/3?1.3:1,flank=mult>=1.5?'BACK ATTACK':mult>1?'FLANK':'';const actual=Math.round(base*mult*(target.stun>0?2:1));target.hp-=actual;target.br=clamp(target.br+br*(mult>=1.5?1.6:mult>1?1.35:1),0,100);// 使い魔の連続命中だけはゲージ上昇量を独立して抑制する。
+function tagHit(target,base,br=6,sp=false,gaugeOverride=null,source=sp?'special':'auto'){if(!target||target.hp<=0)return;const rel=Math.abs(adiff(Math.atan2(p.y-target.y,p.x-target.x),target.a)),mult=rel>Math.PI*2/3?1.5:rel>Math.PI/3?1.3:1,flank=mult>=1.5?'BACK ATTACK':mult>1?'FLANK':'';const actual=Math.round(base*mult*(target.stun>0?2:1));const applied=Math.min(target.hp,actual);
+if(battleStats&&Object.hasOwn(battleStats,source))battleStats[source]+=applied;
+if(source==='action'||source==='special')hitStop=Math.max(hitStop,source==='special'?.046:.028);
+target.hp-=actual;target.br=clamp(target.br+br*(mult>=1.5?1.6:mult>1?1.35:1),0,100);// 使い魔の連続命中だけはゲージ上昇量を独立して抑制する。
 const sGain=gaugeOverride!==null?gaugeOverride:(sp?0:mult>1?14:9);
-p.s=clamp(p.s+sGain,0,100);hitStreak++;maxHitStreak=Math.max(maxHitStreak,hitStreak);comboTime=4;bullets.push({x:p.x,y:p.y,tx:target.x,ty:target.y,t:.12,sp});particlesAt(target.x,target.y,sp?'#ffe9a0':'#a9f5ff',sp?24:8);floatText(target.x,target.y-22,`${actual}${mult>1?' ×'+mult.toFixed(1):''}`,mult>1?'#ffd688':'#d6faff');if(flank&&Math.random()<.5)floatText(target.x,target.y-48,flank,'#ffd18b');if(target.br>=100&&target.stun<=0){target.br=0;target.stun=2.55;target.wind=0;floatText(target.x,target.y-55,'BREAK!','#ffe185',true);if(Math.random()<.35)say(lines[selected].break,'advantage',2.7,1);particlesAt(target.x,target.y,'#ffe185',25)}if(target.hp<=0){if(!visibleEnemy(target,0)){notice='OFFSCREEN K.O. +'+(target.type==='boss'?1000:target.type==='ranger'?200:100);noticeT=.95;}particlesAt(target.x,target.y,'#ffb6a7',30);combo++;maxCombo=Math.max(maxCombo,combo);comboTime=4;kills++;const basePts=target.type==='boss'?1000:target.type==='ranger'?200:100;addScore(basePts,target.x,target.y,'K.O.');if(mult>1)addScore(mult>=1.5?100:50,target.x,target.y-45,flank);if(target.stun>0)addScore(100,target.x,target.y-65,'BREAK FINISH');enemies=enemies.filter(e=>e!==target);if(kills>=total){if(!waveDamaged)addScore(300,p.x,p.y-40,'NO DAMAGE');if(wave===3)finish(true);else{areaState='travel';notice='AREA CLEAR / GO ↑';noticeT=1.5;floatText(p.x,p.y-75,'NEXT AREA ↑','#8af5d2',true)}}else fillSpawns()}}
+p.s=clamp(p.s+sGain,0,100);hitStreak++;maxHitStreak=Math.max(maxHitStreak,hitStreak);comboTime=4;bullets.push({x:p.x,y:p.y,tx:target.x,ty:target.y,t:.12,sp});particlesAt(target.x,target.y,sp?'#ffe9a0':'#a9f5ff',sp?24:8);floatText(target.x,target.y-22,`${actual}${mult>1?' ×'+mult.toFixed(1):''}`,mult>1?'#ffd688':'#d6faff');if(flank&&Math.random()<.5)floatText(target.x,target.y-48,flank,'#ffd18b');if(target.br>=100&&(target.stun<=0||source==='action')){target.br=0;target.stun=2.2;target.wind=0;if(battleStats)battleStats.breaks++;playSfx('break');floatText(target.x,target.y-55,'BREAK!','#ffe185',true);if(Math.random()<.35)say(lines[selected].break,'advantage',2.7,1);particlesAt(target.x,target.y,'#ffe185',25)}if(target.hp<=0){if(!visibleEnemy(target,0)){notice='OFFSCREEN K.O. +'+(target.type==='boss'?1000:target.type==='ranger'?200:100);noticeT=.95;}particlesAt(target.x,target.y,'#ffb6a7',30);combo++;maxCombo=Math.max(maxCombo,combo);comboTime=4;kills++;const basePts=target.type==='boss'?1000:target.type==='ranger'?200:100;addScore(basePts,target.x,target.y,'K.O.');if(mult>1)addScore(mult>=1.5?100:50,target.x,target.y-45,flank);if(target.stun>0)addScore(100,target.x,target.y-65,'BREAK FINISH');enemies=enemies.filter(e=>e!==target);if(kills>=total){if(!waveDamaged)addScore(300,p.x,p.y-40,'NO DAMAGE');if(wave===3)finish(true);else{areaState='travel';notice='AREA CLEAR / GO ↑';noticeT=1.5;floatText(p.x,p.y-75,'NEXT AREA ↑','#8af5d2',true)}}else fillSpawns()}}
 function setPortrait(state='normal'){faceState=state;faceT=state==='normal'?0:3;const key=`${selected}_${state}`,it=imgs[key];const box=$('#portrait');if(prevPortrait===key)return;prevPortrait=key;box.innerHTML='';if(it?.ready){const im=document.createElement('img');im.src=it.im.src;im.alt=models[selected].name+' '+state;box.appendChild(im)}else{
   // UI検討用の仮立ち絵。最終キャライラストは assets/portraits/ に置くだけで差し替え可能。
   const hair={sylvia:'#576ca8',lisa:'#504b85',ayame:'#8b80b7',dorothy:'#62548c'}[selected];
@@ -725,7 +808,7 @@ function pushEnemy(e,distance){const a=Math.atan2(e.y-p.y,e.x-p.x);circleMove(e,
 // 4. 各キャラクターの操作：ドロシーの突撃・吹き飛ばし・防御
 // ============================================================
 // 覚醒中DはNOVA BURST。突撃は下の startRush() に実装。
-function blastAttack(){if(dorothyMode<=0||skillCD>0)return;skillCD=.82;for(const e of [...enemies])if(dst(p,e)<225+e.r&&clearLine(p.x,p.y,e.x,e.y))tagHit(e,105,24,true);particlesAt(p.x,p.y,'#ffc0e9',50);notice='NOVA BURST';noticeT=.55;shake=9}
+function blastAttack(){if(dorothyMode<=0||skillCD>0)return;skillCD=.82;if(battleStats)battleStats.d++;playSfx('a');for(const e of [...enemies])if(dst(p,e)<225+e.r&&clearLine(p.x,p.y,e.x,e.y))tagHit(e,105,24,true,null,'action');particlesAt(p.x,p.y,'#ffc0e9',50);notice='NOVA BURST';noticeT=.55;shake=9}
 // ============================================================
 // 4-A. アヤメ A：自律追尾弾
 // 発射後に正面から飛び出し、敵へゆっくり向きを変える。
@@ -735,13 +818,15 @@ const SEEKER_SPEED=246;    // アヤメ本人(205)より速いが、画面で追
 const SEEKER_LIFE=4.2;     // 追跡可能な時間
 const SEEKER_TURN=2.65;    // 旋回速度 rad/秒。急角度で曲がらない
 const SEEKER_COOL=1.55;    // アヤメAの再使用間隔
-const AYAME_SLOW_TIME=2.0;  // 移動速度低下の持続時間
+const AYAME_SLOW_TIME=2.5;  // 移動速度低下の持続時間
 const AYAME_SLOW_RATE=.60;  // 通常移動速度の60%（40%減）
-const AYAME_PUSH=88;       // 命中時の後退距離（ボスは軽減）
+const AYAME_PUSH=120;       // 命中時の後退距離（ボスは軽減）
+const AYAME_SHOCK_RADIUS=126; // 周囲の敵も押し戻す補助衝撃波
 
 function launchSeekers(){
  if(attackCD>0||selected!=='ayame')return;
  attackCD=SEEKER_COOL;
+ if(battleStats)battleStats.a++;playSfx('a');
  const dir=p.a,x=p.x+Math.cos(dir)*34,y=p.y+Math.sin(dir)*34;
  seekers.push({x,y,a:dir,life:SEEKER_LIFE,max:SEEKER_LIFE,
    // 射出時点の接近している敵を優先する。射出後はゆっくり旋回。
@@ -787,14 +872,28 @@ function tickSeekers(dt){
   if(hit){
    const hx=hit.x,hy=hit.y;
    // 命中によって距離を確保。ブレイク状態でも減速効果を蓄積する。
-   tagHit(hit,20,18);
+   // 命中点周辺の敵を先に列挙。制圧は火力ではなく「射撃時間を作る」役割。
+   const nearby=enemies.filter(e=>e!==hit&&e.hp>0&&Math.hypot(e.x-hx,e.y-hy)<=AYAME_SHOCK_RADIUS+e.r);
+   tagHit(hit,20,24,false,null,'action');
    if(enemies.includes(hit)){
     hit.slow=Math.max(hit.slow||0,AYAME_SLOW_TIME);
-    pushEnemy(hit,hit.type==='boss'?AYAME_PUSH*.4:AYAME_PUSH);
-    floatText(hit.x,hit.y-39,'SLOW / PUSH','#8cecff');
+    pushEnemy(hit,hit.type==='boss'?AYAME_PUSH*.30:AYAME_PUSH);
+    if(battleStats)battleStats.knockback++;
+    floatText(hit.x,hit.y-39,'REPULSE / SLOW','#8cecff');
    }
-   particlesAt(hx,hy,'#83e8ff',23);
-   shake=Math.max(shake,2);
+   for(const e of nearby){
+    if(!enemies.includes(e)||!clearLine(hx,hy,e.x,e.y))continue;
+    tagHit(e,7,7,false,1,'action');
+    if(enemies.includes(e)){
+      e.slow=Math.max(e.slow||0,AYAME_SLOW_TIME*.75);
+      pushEnemy(e,e.type==='boss'?22:75);
+      if(battleStats)battleStats.knockback++;
+    }
+    particlesAt(e.x,e.y,'#8cecff',8);
+   }
+   particlesAt(hx,hy,'#83e8ff',31);
+   floatText(hx,hy,'SHOCKWAVE','#9fe9ff');
+   playSfx('hit');shake=Math.max(shake,4);
   }else alive.push(s);
  }
  seekers=alive;
@@ -815,6 +914,7 @@ function summonWing(){
  if(attackCD>0||selected!=='dorothy'||dorothyMode>0)return;
  if(drones.length>=WING_MAX){notice='WING LIMIT';noticeT=.36;return;}
  attackCD=WING_COOL;
+ if(battleStats)battleStats.a++;playSfx('a');
  // 召喚ごとに左右を変え、複数の相棒が動いているようにする。
  const slot=drones.length,side=slot%2===0?1:-1;
  const angle=p.a+side*1.1;
@@ -857,7 +957,7 @@ function tickWings(dt){
     if(d< u.target.r+18||v>=d-1){
      const enemy=u.target,hx=enemy.x,hy=enemy.y;
      // 既存のダメージ・コンボ・ブレイク・スコア判定を共用する。
-     tagHit(enemy,22,9,false,3);
+     tagHit(enemy,22,9,false,3,'familiar');
      particlesAt(hx,hy,'#f9c0ff',28);
      floatText(hx,hy-42,'FAMILIAR HIT','#f8ceff');
      shake=Math.max(shake,4);u.flash=.23;u.hits++;
@@ -892,6 +992,7 @@ const RUSH_HIT_RADIUS=53; // v0.24: 29。自機中心から左右への当たり
 function startRush(){
  if(attackCD>0||dorothyMode<=0||dash)return;
  attackCD=RUSH_COOL;
+ if(battleStats)battleStats.a++;playSfx('a');
  dash={dir:p.a,remaining:RUSH_LENGTH,hit:new Set()};
  dodge=Math.max(dodge,.27); // 突撃中の敵攻撃は受けない
  notice='WIDE PHANTOM RUSH';noticeT=.5;
@@ -912,7 +1013,7 @@ function tickRush(dt){
   const u=l2?clamp(((e.x-prevX)*dx+(e.y-prevY)*dy)/l2,0,1):0;
   if(Math.hypot(e.x-(prevX+dx*u),e.y-(prevY+dy*u))<e.r+RUSH_HIT_RADIUS){
    dash.hit.add(e);
-   tagHit(e,115,26,true);
+   tagHit(e,115,26,true,null,'action');
    shake=Math.max(shake,6);
    particlesAt(e.x,e.y,'#ffe9bc',28);
    floatText(e.x,e.y-44,'PHANTOM RUSH','#fff0ca');
@@ -922,24 +1023,49 @@ function tickRush(dt){
  if(dashTrails.length>28)dashTrails.shift();
  if(dash.remaining<=1||moved<step-.5){dash=null;}
 }
-// 通常キャラクターのA：自動攻撃の合間に使う、クールタイム付きの能動的な攻撃。
+// 自動攻撃は基礎火力、Aは戦術的な攻撃機会を作る。
+// シルヴィア：ガード成功後の反撃でブレイクを狙う。
+// リサ：側・背面への連撃を成功させるとCTが短縮する。
 function activeAttack(){
  if(attackCD>0)return;
  if(selected==='ayame'){launchSeekers();return;}
- const t=models[selected];
- const spec=selected==='sylvia'?{cool:1.55,range:180,arc:66,dmg:74,br:23,label:'POWER STRIKE',color:'#8fefff'}:
-            selected==='lisa'?{cool:1.05,range:143,arc:105,dmg:26,br:11,label:'DOUBLE SLASH',color:'#c9b1ff'}:
+ const spec=selected==='sylvia'?{cool:1.55,range:182,arc:74,dmg:70,br:36,label:'POWER STRIKE',color:'#8fefff'}:
+            selected==='lisa'?{cool:1.05,range:153,arc:112,dmg:27,br:11,label:'DOUBLE SLASH',color:'#c9b1ff'}:
                                {cool:2.25,range:470,arc:22,dmg:97,br:30,label:'PIERCE SHOT',color:'#ffd39a'};
  attackCD=spec.cool;
+ if(battleStats)battleStats.a++;
  const dir=p.a,found=enemies.filter(e=>e.hp>0&&visibleEnemy(e,0)&&clearLine(p.x,p.y,e.x,e.y)&&dst(p,e)<=spec.range+e.r&&Math.abs(adiff(Math.atan2(e.y-p.y,e.x-p.x),dir))<spec.arc*Math.PI/360).sort((a,b)=>dst(p,a)-dst(p,b));
- const targets=selected==='lisa'?found.slice(0,2):found.slice(0,1);
+ const counter=selected==='sylvia'&&counterWindow>0;
+ const targets=selected==='lisa'?found.slice(0,2):counter?[found.find(e=>e.id===counterTargetId)||found[0]].filter(Boolean):found.slice(0,1);
+ let flankSuccess=false;
  for(const e of [...targets]){
-  tagHit(e,spec.dmg,spec.br);
-  if(selected==='lisa'&&enemies.includes(e))tagHit(e,Math.round(spec.dmg*.65),6);
+   // 敵が向いている方向に対して自機が横・後ろにいるか。
+   const rel=Math.abs(adiff(Math.atan2(p.y-e.y,p.x-e.x),e.a));
+   const flank=selected==='lisa'&&rel>Math.PI/3;
+   const back=selected==='lisa'&&rel>Math.PI*2/3;
+   if(flank)flankSuccess=true;
+   const bonus=counter?1.17:back?1.16:1;
+   const br=counter?75:back?20:flank?14:spec.br;
+   tagHit(e,Math.round(spec.dmg*bonus),br,false,null,'action');
+   if(selected==='lisa'&&enemies.includes(e)){
+     tagHit(e,Math.round(spec.dmg*(back?.9:flank?.76:.65)),back?12:7,false,null,'action');
+     if(back&&enemies.includes(e))tagHit(e,12,7,false,null,'action');
+   }
  }
- particlesAt(p.x+Math.cos(dir)*42,p.y+Math.sin(dir)*42,spec.color,24);
- notice=targets.length?spec.label:'ATTACK MISS';noticeT=.42;
- shake=Math.max(shake,targets.length?4:1);
+ if(counter){
+   counterWindow=0;counterTargetId=null;
+   if(targets.length){notice='COUNTER BREAK!';floatText(p.x,p.y-60,'COUNTER','#ffe69b',true);}
+ }
+ if(selected==='lisa'&&flankSuccess){
+   attackCD=.68;
+   notice='FLANK COMBO / QUICK REUSE';
+   floatText(p.x,p.y-54,'QUICK REUSE','#d7baff',true);
+ }
+ particlesAt(p.x+Math.cos(dir)*42,p.y+Math.sin(dir)*42,spec.color,targets.length?32:12);
+ if(!counter&&!flankSuccess)notice=targets.length?spec.label:'ATTACK MISS';
+ noticeT=.52;
+ if(targets.length){playSfx('a');hitFlash=Math.max(hitFlash,.08);}
+ shake=Math.max(shake,targets.length?6:1);
  hud();
 }
 // Aボタン：通常キャラは固有攻撃。ドロシーは通常時使い魔／覚醒時突撃。
@@ -954,6 +1080,7 @@ function defend(){
  if(phase!=='play'||paused||scut>0||dash)return;
  if(selected==='dorothy'&&dorothyMode>0){blastAttack();return;}
  if(defCD>0||guard>0)return;
+ if(battleStats)battleStats.d++;playSfx(selected==='sylvia'?'guard':'evade');
  if(selected==='sylvia'){
   guard=1.55;defCD=2.55;guardJust=true;notice='GUARD STANCE';noticeT=.65;
   particlesAt(p.x,p.y,'#80e5ef',20);
@@ -974,18 +1101,22 @@ function defend(){
  }
  hud();
 }
-function special(){if(phase!=='play'||paused||scut>0||p.s<100||dorothyMode>0)return;p.s=0;scut=.62;scutType=selected;scutFired=false;say(lines[selected].special,'special',2.9,3);hud()}
+function special(){if(phase!=='play'||paused||scut>0||p.s<100||dorothyMode>0)return;p.s=0;scut=SCUT_DURATION;scutType=selected;scutFired=false;if(battleStats)battleStats.s++;playSfx('s');say(lines[selected].special,'special',2.9,3);hud()}
 function fireSpecial(){if(phase!=='play')return;const t=models[selected];if(selected==='sylvia'||selected==='lisa'){const wide=selected==='sylvia';const range=wide?t.range+130:t.range+80,arc=wide?1.22:.37;const targets=enemies.filter(e=>clearLine(p.x,p.y,e.x,e.y)&&dst(p,e)<range+e.r&&Math.abs(adiff(Math.atan2(e.y-p.y,e.x-p.x),p.a))<arc);for(const e of [...targets]){tagHit(e,wide?148:285,wide?30:62,true);if(enemies.includes(e))e.stun=Math.max(e.stun,wide?1.0:1.5)}notice=targets.length?t.s:'MISSED';particlesAt(p.x,p.y,wide?'#9af5ff':'#ffd28d',36)}else if(selected==='ayame'){const targets=enemies.filter(e=>clearLine(p.x,p.y,e.x,e.y)&&dst(p,e)<480+e.r);for(const e of [...targets])tagHit(e,260,55,true);notice=t.s;particlesAt(p.x,p.y,'#ffc08b',70)}else{dorothyMode=9;attackCD=0;dodge=9;notice='OVERLOAD / 9s';particlesAt(p.x,p.y,'#e7adff',45)}noticeT=.95;hitFlash=.20;shake=9;hud()}
-function rewardDorothyDodge(e){if(dodgeClaims.has(e.id))return;dodgeClaims.add(e.id);p.s=clamp(p.s+38,0,100);e.br=clamp(e.br+45,0,100);e.stun=Math.max(e.stun,.5);floatText(p.x,p.y-46,'PERFECT EVADE +38','#d4b8ff',true);particlesAt(p.x,p.y,'#d4b8ff',22);notice='DODGE SUCCESS +38';noticeT=.85;say('読めたわ。次はこちらの番！','advantage',2.5,1)}
-function enemyStrike(e){const range=e.type==='ranger'?330:e.type==='boss'?420:220,width=e.type==='boss'?.68:.58;const hit=clearLine(e.x,e.y,p.x,p.y)&&dst(p,e)<range&&Math.abs(adiff(Math.atan2(p.y-e.y,p.x-e.x),e.dir))<width;const from=dodgeOrigin;const nearMiss=selected==='dorothy'&&dorothyMode<=0&&dodge>.30&&from&&Math.hypot(from.x-e.x,from.y-e.y)<range&&Math.abs(adiff(Math.atan2(from.y-e.y,from.x-e.x),e.dir))<width;if(!hit){if(nearMiss)rewardDorothyDodge(e);return;}if(selected==='sylvia'&&guard>0){const perfect=guard>1.22;const dmg=perfect?0:Math.ceil((e.type==='boss'?30:wave===2?15:10)*.20);p.hp-=dmg;p.s=clamp(p.s+(perfect?25:10),0,100);e.br=clamp(e.br+(perfect?50:15),0,100);if(perfect)e.stun=.85;
+function rewardDorothyDodge(e){if(dodgeClaims.has(e.id))return;dodgeClaims.add(e.id);if(battleStats)battleStats.just++;p.s=clamp(p.s+38,0,100);e.br=clamp(e.br+45,0,100);e.stun=Math.max(e.stun,.5);floatText(p.x,p.y-46,'PERFECT EVADE +38','#d4b8ff',true);particlesAt(p.x,p.y,'#d4b8ff',22);notice='DODGE SUCCESS +38';noticeT=.85;say('読めたわ。次はこちらの番！','advantage',2.5,1)}
+function enemyStrike(e){const range=e.type==='ranger'?330:e.type==='boss'?420:220,width=e.type==='boss'?.68:.58;const hit=clearLine(e.x,e.y,p.x,p.y)&&dst(p,e)<range&&Math.abs(adiff(Math.atan2(p.y-e.y,p.x-e.x),e.dir))<width;const from=dodgeOrigin;const nearMiss=selected==='dorothy'&&dorothyMode<=0&&dodge>.30&&from&&Math.hypot(from.x-e.x,from.y-e.y)<range&&Math.abs(adiff(Math.atan2(from.y-e.y,from.x-e.x),e.dir))<width;if(!hit){if(nearMiss)rewardDorothyDodge(e);return;}if(selected==='sylvia'&&guard>0){const perfect=guard>1.22;const dmg=perfect?0:Math.ceil((e.type==='boss'?30:wave===2?15:10)*.20);p.hp-=dmg;if(dmg>0)waveDamaged=true;p.s=clamp(p.s+(perfect?25:10),0,100);e.br=clamp(e.br+(perfect?50:15),0,100);if(perfect)e.stun=.85;
 // ガード成功なら小さく敵を押し返して、解除後の反撃スペースを作る。
 pushEnemy(e,perfect?62:30);
+// 防御成功から約1.6秒以内のAで強力なブレイク反撃。
+counterWindow=1.65;counterTargetId=e.id;guard=0;
+if(battleStats){battleStats.knockback++;if(perfect)battleStats.just++;battleStats.taken+=dmg;}
 floatText(p.x,p.y-46,perfect?'JUST GUARD!':'GUARD!','#8bedf8',true);particlesAt(p.x,p.y,'#8bedf8',19)}else if(dorothyMode>0){floatText(p.x,p.y-35,'INVINCIBLE','#e4c6ff',true)}else if(dodge>0){
  // 判定の前半で攻撃を受け止めたときはジャスト回避、後半は通常の無敵回避。
  const just=dodge>.30;
  if(just){
   if(selected==='dorothy')rewardDorothyDodge(e);
   else{
+   if(battleStats)battleStats.just++;
    p.s=clamp(p.s+42,0,100);
    e.br=clamp(e.br+45,0,100);
    e.stun=.5;
@@ -995,8 +1126,8 @@ floatText(p.x,p.y-46,perfect?'JUST GUARD!':'GUARD!','#8bedf8',true);particlesAt(
  }else{
   floatText(p.x,p.y-42,'INVINCIBLE','#b7e8ff');
  }
-}else{p.hp-=e.type==='boss'?30:wave===2?15:10;waveDamaged=true;combo=0;hitStreak=0;comboTime=0;hitFlash=.38;shake=8;floatText(p.x,p.y-35,'DAMAGE!','#ff9ba8',true);say(lines[selected].hurt,'hurt',2.8,3)}if(e.br>=100&&e.stun<=0){e.br=0;e.stun=2.55}if(p.hp<=0)finish(false)}
-function finish(win){phase='end';$('#pause').classList.add('hide');overlay.classList.remove('hide');const ok=win&&(ranks.length<5||score>ranks[ranks.length-1].score||score===ranks[ranks.length-1].score&&elapsed<ranks[ranks.length-1].time);overlay.innerHTML=`<small>STAGE 01 REPORT / v0.31</small><h1>${win?'MISSION CLEAR':'MISSION FAILED'}</h1><p>${selected.toUpperCase()} / STAGE 01 / ${wave} AREAS<br>スコア：<b>${score.toLocaleString()}</b> / 最大撃破コンボ：${maxCombo} / 最大HIT：${maxHitStreak}<br>タイム：<b>${fmt(elapsed)}</b></p>${ok?'<div class="panel">🏆 TOP 5入賞！ <input id="pilot" maxlength="12" placeholder="PILOT"> <button id="register">登録</button></div>':''}<div id="ranking">${ranksHTML()}</div><button id="retry" class="primary">再挑戦</button><button id="home">タイトルへ</button>`;$('#retry').onclick=start;$('#home').onclick=title;if(ok)$('#register').onclick=()=>{ranks.push({name:($('#pilot').value.trim()||'PILOT').slice(0,12),score,time:elapsed,unit:selected});ranks.sort((a,b)=>b.score-a.score||a.time-b.time);ranks=ranks.slice(0,5);try{localStorage.setItem(KEY,JSON.stringify(ranks))}catch{}$('#ranking').innerHTML=ranksHTML();$('#register').parentElement.remove()}}
+}else{const dmg=e.type==='boss'?30:wave===2?15:10;p.hp-=dmg;if(battleStats)battleStats.taken+=dmg;waveDamaged=true;combo=0;hitStreak=0;comboTime=0;hitFlash=.38;shake=8;floatText(p.x,p.y-35,'DAMAGE!','#ff9ba8',true);say(lines[selected].hurt,'hurt',2.8,3)}if(e.br>=100&&e.stun<=0){e.br=0;e.stun=2.55}if(p.hp<=0)finish(false)}
+function finish(win){phase='end';$('#pause').classList.add('hide');overlay.classList.remove('hide');const ok=win&&(ranks.length<5||score>ranks[ranks.length-1].score||score===ranks[ranks.length-1].score&&elapsed<ranks[ranks.length-1].time);overlay.innerHTML=`<small>STAGE 01 REPORT / v0.32</small><h1>${win?'MISSION CLEAR':'MISSION FAILED'}</h1><p>${selected.toUpperCase()} / STAGE 01 / ${wave} AREAS<br>スコア：<b>${score.toLocaleString()}</b> / 最大撃破コンボ：${maxCombo} / 最大HIT：${maxHitStreak}<br>タイム：<b>${fmt(elapsed)}</b></p>${ok?'<div class="panel">🏆 TOP 5入賞！ <input id="pilot" maxlength="12" placeholder="PILOT"> <button id="register">登録</button></div>':''}<div id="ranking">${ranksHTML()}</div>${statsHTML()}<button id="retry" class="primary">再挑戦</button><button id="home">タイトルへ</button>`;overlay.scrollTop=0;$('#retry').onclick=start;$('#home').onclick=title;if(ok)$('#register').onclick=()=>{ranks.push({name:($('#pilot').value.trim()||'PILOT').slice(0,12),score,time:elapsed,unit:selected});ranks.sort((a,b)=>b.score-a.score||a.time-b.time);ranks=ranks.slice(0,5);try{localStorage.setItem(KEY,JSON.stringify(ranks))}catch{}$('#ranking').innerHTML=ranksHTML();$('#register').parentElement.remove()}}
 
 // ============================================================
 // v0.28 / 仮のファンタジーアクションアイコン
@@ -1040,6 +1171,7 @@ $('#aLabel').textContent=selected==='dorothy'?(dorothyMode>0?'突撃':'使い魔
 $('#dLabel').textContent=selected==='dorothy'&&dorothyMode>0?'範囲':models[selected].def;
 $('#sLabel').textContent=selected==='dorothy'&&dorothyMode>0?Math.ceil(dorothyMode)+'秒':'特殊';
 $('#unitText').textContent=models[selected].name;
+$('#fire').classList.toggle('counter-ready',selected==='sylvia'&&counterWindow>0&&attackCD<=0);
 $('#special').classList.toggle('activeMode',selected==='dorothy'&&dorothyMode>0);
 $('#fire').disabled=phase!=='play'||scut>0||!!dash||guard>0||attackCD>0;
 $('#def').disabled=phase!=='play'||scut>0||!!dash||(selected==='dorothy'&&dorothyMode>0?skillCD>0:defCD>0);
@@ -1066,11 +1198,11 @@ if(faceState!=='normal'&&faceT<=0)setPortrait('normal');else if(faceState==='nor
 // ============================================================
 // 6. ゲームループ：経過時間、移動、敵AI、オート射撃
 // ============================================================
-function tick(dt){if(phase!=='play'||paused)return;clock+=dt;if(scut>0){scut=Math.max(0,scut-dt);if(!scutFired&&scut<=.21){scutFired=true;fireSpecial()}hud();return}elapsed+=dt;if(phaseDelay>0){phaseDelay=Math.max(0,phaseDelay-dt);hud();return}shotCD=Math.max(0,shotCD-dt);attackCD=Math.max(0,attackCD-dt);defCD=Math.max(0,defCD-dt);guard=Math.max(0,guard-dt);dodge=Math.max(0,dodge-dt);if(dodge<=0)dodgeOrigin=null;over=Math.max(0,over-dt);hitFlash=Math.max(0,hitFlash-dt);shake=Math.max(0,shake-dt*24);noticeT=Math.max(0,noticeT-dt);comboTime=Math.max(0,comboTime-dt);if(comboTime<=0){combo=0;hitStreak=0;}voiceT=Math.max(0,voiceT-dt);if(voiceT===0){if(dialogQueue.length)showDialog(dialogQueue.shift());else{$('#dialog').classList.add('hide');$('#portrait').classList.remove('speaking');dialogPriority=0}}faceT=Math.max(0,faceT-dt);boost=Math.max(0,boost-dt);skillCD=Math.max(0,skillCD-dt);knockCD=Math.max(0,knockCD-dt);reverseCD=Math.max(0,reverseCD-dt);dorothyMode=Math.max(0,dorothyMode-dt);if(selected==='dorothy'&&dorothyMode===0)p.s=clamp(p.s+dt*1,0,100);
+function tick(dt){if(phase!=='play'||paused)return;clock+=dt;if(hitStop>0){hitStop=Math.max(0,hitStop-dt);hud();return;}if(scut>0){scut=Math.max(0,scut-dt);if(!scutFired&&scut<=SCUT_FIRE_AT){scutFired=true;fireSpecial()}hud();return}elapsed+=dt;if(phaseDelay>0){phaseDelay=Math.max(0,phaseDelay-dt);hud();return}shotCD=Math.max(0,shotCD-dt);attackCD=Math.max(0,attackCD-dt);defCD=Math.max(0,defCD-dt);guard=Math.max(0,guard-dt);dodge=Math.max(0,dodge-dt);if(dodge<=0)dodgeOrigin=null;over=Math.max(0,over-dt);hitFlash=Math.max(0,hitFlash-dt);shake=Math.max(0,shake-dt*24);noticeT=Math.max(0,noticeT-dt);comboTime=Math.max(0,comboTime-dt);if(comboTime<=0){combo=0;hitStreak=0;}voiceT=Math.max(0,voiceT-dt);if(voiceT===0){if(dialogQueue.length)showDialog(dialogQueue.shift());else{$('#dialog').classList.add('hide');$('#portrait').classList.remove('speaking');dialogPriority=0}}faceT=Math.max(0,faceT-dt);boost=Math.max(0,boost-dt);skillCD=Math.max(0,skillCD-dt);knockCD=Math.max(0,knockCD-dt);reverseCD=Math.max(0,reverseCD-dt);counterWindow=Math.max(0,counterWindow-dt);dorothyMode=Math.max(0,dorothyMode-dt);if(selected==='dorothy'&&dorothyMode===0)p.s=clamp(p.s+dt*1,0,100);
 let mx=joy.x+(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),my=joy.y+(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0),l=Math.hypot(mx,my);
 // シルヴィアの構えはスティック入力で任意解除。クールタイムはそのまま。
 if(selected==='sylvia'&&guard>0&&l>.18){guard=0;notice='GUARD RELEASE';noticeT=.3;}
-if(l>.12&&!dash&&guard<=0&&evadeMove<=0){mx/=Math.max(1,l);my/=Math.max(1,l);p.a=Math.atan2(my,mx);let sp=models[selected].speed*(boost>0?2.25:1);circleMove(p,mx*sp*dt,my*sp*dt,25);if(Math.random()<dt*35)particles.push({x:p.x-mx*10,y:p.y-my*10,vx:-mx*50,vy:-my*50,t:.23,max:.23,c:'#64c9ea'})}
+if(l>.12&&!dash&&guard<=0&&evadeMove<=0){mx/=Math.max(1,l);my/=Math.max(1,l);p.a=Math.atan2(my,mx);let sp=models[selected].speed*(boost>0?2.25:1)*(areaState==='travel'?1.65:1);circleMove(p,mx*sp*dt,my*sp*dt,25);if(Math.random()<dt*35)particles.push({x:p.x-mx*10,y:p.y-my*10,vx:-mx*50,vy:-my*50,t:.23,max:.23,c:'#64c9ea'})}
 // 回避の移動：ガードと異なり位置を変えながら無敵。時間経過で減速する。
 if(evadeMove>0){
  const move=Math.min(dt,evadeMove),speed=models[selected].speed*2.55*(.65+.35*evadeMove/.42);
@@ -1080,7 +1212,7 @@ if(evadeMove>0){
 }
 tickRush(dt);
 maybeAdvanceArea();
-for(const trail of dashTrails)trail.t-=dt;dashTrails=dashTrails.filter(trail=>trail.t>0);for(const trail of knockTrails)trail.t-=dt;knockTrails=knockTrails.filter(trail=>trail.t>0);for(const e of [...enemies]){e.slow=Math.max(0,(e.slow||0)-dt);if(e.stun>0){e.stun=Math.max(0,e.stun-dt);e.wind=0;e.recover=Math.max(e.recover,.45);continue}if(e.wind>0){e.wind=Math.max(0,e.wind-dt);if(e.wind<=0){enemyStrike(e);e.recover=e.type==='boss'?1.2:.9}continue}if(e.recover>0){e.recover=Math.max(0,e.recover-dt);continue}let a=Math.atan2(p.y-e.y,p.x-e.x),d=dst(p,e),speed=e.move*(e.slow>0?(e.type==='boss'?.8:AYAME_SLOW_RATE):1);const ideal=e.type==='ranger'?260:e.type==='boss'?270:135;if(d>ideal+20){circleMove(e,Math.cos(a)*speed*dt,Math.sin(a)*speed*dt,e.r)}else if(d<ideal-40){circleMove(e,-Math.cos(a)*speed*.55*dt,-Math.sin(a)*speed*.55*dt,e.r)}// 直進が障害物で止まったら、箱の側面へ軽く回り込む。
+for(const trail of dashTrails)trail.t-=dt;dashTrails=dashTrails.filter(trail=>trail.t>0);for(const trail of knockTrails)trail.t-=dt;knockTrails=knockTrails.filter(trail=>trail.t>0);for(const e of [...enemies]){e.slow=Math.max(0,(e.slow||0)-dt);if(e.stun>0){e.stun=Math.max(0,e.stun-dt);e.wind=0;e.recover=Math.max(e.recover,.45);continue}if(e.wind>0){e.wind=Math.max(0,e.wind-dt);if(e.wind<=0){enemyStrike(e);e.recover=e.type==='boss'?1.00:e.type==='ranger'?.72:.66}continue}if(e.recover>0){e.recover=Math.max(0,e.recover-dt);continue}let a=Math.atan2(p.y-e.y,p.x-e.x),d=dst(p,e),speed=e.move*(e.slow>0?(e.type==='boss'?.8:AYAME_SLOW_RATE):1);const ideal=e.type==='ranger'?260:e.type==='boss'?270:135;if(d>ideal+20){circleMove(e,Math.cos(a)*speed*dt,Math.sin(a)*speed*dt,e.r)}else if(d<ideal-40){circleMove(e,-Math.cos(a)*speed*.55*dt,-Math.sin(a)*speed*.55*dt,e.r)}// 直進が障害物で止まったら、箱の側面へ軽く回り込む。
 if(d>ideal+20&&e._lastX!==undefined){
  const moved=Math.hypot(e.x-e._lastX,e.y-e._lastY);
  if(moved<speed*dt*.35){
@@ -1088,7 +1220,11 @@ if(d>ideal+20&&e._lastX!==undefined){
   circleMove(e,Math.cos(a+side*.9)*speed*dt,Math.sin(a+side*.9)*speed*dt,e.r);
  }
 }
-e._lastX=e.x;e._lastY=e.y;e.a=a;e.attackCD-=dt;if(e.attackCD<=0&&clearLine(e.x,e.y,p.x,p.y)&&d<(e.type==='boss'?450:360)){e.wind=e.type==='boss'?1.5:1.25;e.dir=a;e.attackCD=e.type==='boss'?3.1:rand(2.7,3.7)}}
+e._lastX=e.x;e._lastY=e.y;
+// 即時旋回をやめ、敵の向きに慣性を付ける。リサが側背面を取れる時間を作る。
+const turnSpeed=e.type==='boss'?1.65:e.type==='ranger'?1.85:2.35;
+e.a+=clamp(adiff(a,e.a),-turnSpeed*dt,turnSpeed*dt);
+e.attackCD-=dt;if(e.attackCD<=0&&clearLine(e.x,e.y,p.x,p.y)&&d<(e.type==='boss'?450:360)){e.wind=e.type==='boss'?1.3:e.type==='ranger'?1.1:1.0;e.dir=a;e.attackCD=e.type==='boss'?2.75:rand(2.20,3.00)}}
 // 追尾弾は通常攻撃と独立して移動・命中判定。
 tickSeekers(dt);
 tickWings(dt);
@@ -1198,7 +1334,7 @@ if(areaState==='travel'&&phase==='play'){
  ctx.restore();
 }
 if(hitFlash>0){ctx.fillStyle=`rgba(255,208,221,${hitFlash*.35})`;ctx.fillRect(0,0,w,h)}if(noticeT>0){ctx.textAlign='center';ctx.fillStyle='#ffe5a3';ctx.font='900 22px system-ui';ctx.fillText(notice,w/2,h*.20)}
-if(scut>0){const t=scut/.62,col=scutType==='sylvia'?'#86e6f0':scutType==='lisa'?'#d0aaff':scutType==='ayame'?'#ffc48f':'#f1a7df',name=models[scutType].s.toUpperCase();ctx.fillStyle='#081522b9';ctx.fillRect(0,0,w,h);ctx.fillStyle='#16384eea';ctx.beginPath();ctx.moveTo(0,h*.22);ctx.lineTo(w,h*.15);ctx.lineTo(w,h*.36);ctx.lineTo(0,h*.42);ctx.closePath();ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=4;ctx.stroke();const key=scutType+'Cutin';if(imgs[key]?.ready){const im=imgs[key].im,iw=Math.min(w*.42,190),ih=h*.25;ctx.drawImage(im,9,h*.17,iw,ih)}else{ctx.font='900 52px system-ui';ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(models[scutType].name[0],24,h*.34)}ctx.fillStyle=col;ctx.textAlign='center';ctx.font='900 14px system-ui';ctx.fillText('SPECIAL ACTION',w*.5,h*.245);ctx.fillStyle='#fff';ctx.font='900 25px system-ui';ctx.fillText(name,w*.5,h*.29);ctx.fillStyle='#243e59';ctx.fillRect(w*.2,h*.77,w*.6,12);ctx.fillStyle=col;ctx.fillRect(w*.2,h*.77,w*.6*(1-t),12);ctx.font='bold 12px system-ui';ctx.fillText('CHARGING',w*.5,h*.75)}ctx.restore()}
+if(scut>0){const t=scut/SCUT_DURATION,col=scutType==='sylvia'?'#86e6f0':scutType==='lisa'?'#d0aaff':scutType==='ayame'?'#ffc48f':'#f1a7df',name=models[scutType].s.toUpperCase();ctx.fillStyle='#081522b9';ctx.fillRect(0,0,w,h);ctx.fillStyle='#16384eea';ctx.beginPath();ctx.moveTo(0,h*.22);ctx.lineTo(w,h*.15);ctx.lineTo(w,h*.36);ctx.lineTo(0,h*.42);ctx.closePath();ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=4;ctx.stroke();const key=scutType+'Cutin';if(imgs[key]?.ready){const im=imgs[key].im,iw=Math.min(w*.42,190),ih=h*.25;ctx.drawImage(im,9,h*.17,iw,ih)}else{ctx.font='900 52px system-ui';ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(models[scutType].name[0],24,h*.34)}ctx.fillStyle=col;ctx.textAlign='center';ctx.font='900 14px system-ui';ctx.fillText('SPECIAL ACTION',w*.5,h*.245);ctx.fillStyle='#fff';ctx.font='900 25px system-ui';ctx.fillText(name,w*.5,h*.29);ctx.fillStyle='#243e59';ctx.fillRect(w*.2,h*.77,w*.6,12);ctx.fillStyle=col;ctx.fillRect(w*.2,h*.77,w*.6*(1-t),12);ctx.font='bold 12px system-ui';ctx.fillText('CHARGING',w*.5,h*.75)}ctx.restore()}
 function frame(ms){const dt=last?Math.min(.035,(ms-last)/1000):0;last=ms;tick(dt);draw();requestAnimationFrame(frame)}
 // ============================================================
 // 8. 入力：長押し・文字選択に強い固定スティック (v0.31)
@@ -1212,8 +1348,8 @@ function dragToJoy(point){
   const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
   const dx=point.clientX-cx,dy=point.clientY-cy;
   const len=Math.hypot(dx,dy);
-  // 親指を最大およそ38px動かすと最高速。小さな入力にも連続的に反応。
-  const deadzone=7,fullSpeed=38;
+  // 親指を設定した距離だけ動かすと最高速。入力中に基準点は移動しない。
+  const deadzone=7,fullSpeed=stickConfig.fullSpeedPx;
   const strength=len<=deadzone?0:Math.min(1,(len-deadzone)/(fullSpeed-deadzone));
   joy=len?{x:dx/len*strength,y:dy/len*strength}:{x:0,y:0};
   updateStickVisual();
@@ -1297,6 +1433,6 @@ function bindActionButton(selector,act){
 bindActionButton('#fire',reverse);
 bindActionButton('#def',defend);
 bindActionButton('#special',special);window.addEventListener('keydown',ev=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(ev.key))ev.preventDefault();keys[ev.key]=true;if(ev.repeat)return;const k=ev.key.toLowerCase();if(k==='j')reverse();if(k==='k')defend();if(k==='l')special();if(k==='p')togglePause()});window.addEventListener('keyup',ev=>keys[ev.key]=false);
-function togglePause(){if(phase!=='play')return;paused=!paused;$('#pause').textContent=paused?'再開':'一時停止';if(paused){resetDrag();overlay.classList.remove('hide');overlay.innerHTML='<h1>PAUSE</h1><button id="resume" class="primary">再開</button><button id="homePause">タイトルへ</button>';$('#resume').onclick=togglePause;$('#homePause').onclick=title}else overlay.classList.add('hide')}$('#pause').onclick=togglePause;document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='play'&&!paused)togglePause()});window.addEventListener('resize',fit);applyControlType();fit();title();requestAnimationFrame(frame);
+function togglePause(){if(phase!=='play')return;paused=!paused;$('#pause').textContent=paused?'再開':'一時停止';if(paused){resetDrag();overlay.classList.remove('hide');overlay.innerHTML='<h1>PAUSE</h1>'+statsHTML()+'<button id="resume" class="primary">再開</button><button id="endTest" class="settingChoice">テスト終了・結果を見る</button><button id="homePause" class="settingChoice">タイトルへ（結果を保存しない）</button>';overlay.scrollTop=0;$('#resume').onclick=togglePause;$('#endTest').onclick=()=>{paused=false;finish(false)};$('#homePause').onclick=title}else overlay.classList.add('hide')}$('#pause').onclick=togglePause;document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='play'&&!paused)togglePause()});window.addEventListener('resize',fit);applyControlType();fit();title();requestAnimationFrame(frame);
 })();
 </script></body></html>
