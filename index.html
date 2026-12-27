@@ -616,6 +616,7 @@ const $=s=>document.querySelector(s),canvas=$('#screen'),ctx=canvas.getContext('
 const KEY='break-vector-route-score-v035a',OLD='break-vector-clear-time-v1',WORLD={w:2200,h:4400};
 const SETTINGS_KEY='break-vector-control-side-v2';
 const STICK_SETTINGS_KEY='break-vector-stick-fixed-v1';
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 let controlType='L';
 let stickConfig={xPct:18,yPct:81,sizePx:104,fullSpeedPx:38};
 try{
@@ -689,7 +690,7 @@ const ASSETS={
 };
 for(const id of ['sylvia','lisa','ayame','dorothy'])for(const face of ['normal','hurt','advantage','special'])ASSETS[`${id}_${face}`]=`assets/portraits/${id}_${face}.png`;
 const imgs={};Object.entries(ASSETS).forEach(([key,url])=>{const im=new Image();imgs[key]={im,ready:false};im.onload=()=>{imgs[key].ready=true;if(key===`${selected}_${faceState}`&&phase==='play'){prevPortrait='';setPortrait(faceState)}};im.onerror=()=>imgs[key].ready=false;im.src=url});
-const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),rand=(a,b)=>a+Math.random()*(b-a),dst=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),adiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),fmt=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${(t%60).toFixed(2).padStart(5,'0')}`,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand=(a,b)=>a+Math.random()*(b-a),dst=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),adiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),fmt=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${(t%60).toFixed(2).padStart(5,'0')}`,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ============================================================
 // v0.32 演出／統計。外部音声ファイルなし（短い合成効果音）。
 // サウンドはオプション。音声デバイスやSafari制約で無音でも戦闘は続く。
