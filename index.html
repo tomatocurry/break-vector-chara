@@ -688,6 +688,9 @@ const ASSETS={
   sylviaCutin:'assets/cutins/sylvia_s.png',lisaCutin:'assets/cutins/lisa_s.png',ayameCutin:'assets/cutins/ayame_s.png',dorothyCutin:'assets/cutins/dorothy_s.png',
   explosion:'assets/effects/explosion.png'
 };
+// 自ユニット CHR-005/018/031/044 の素材管理表上の基本名は sylvia.png 等。
+// 4方向はそのベース名から _up/_down/_left/_right を派生させる（例: sylvia_up.png）。
+// ベース名（sylvia.png 等）は、方向画像が揃わない場合の互換表示用として残す。
 // Canvas の +X から時計回りに等間隔。方向名は表示だけに使い、p.a は変更しない。
 const SPRITE_DIRECTIONS=['right','down','left','up'];
 const SPRITE_MARGIN=7*Math.PI/180;
@@ -703,14 +706,25 @@ for(const id of ['sylvia','lisa','ayame','dorothy']){
   });
 }
 
-// 向きのある効果の原画は右向き。rotation は原画の補正角（ラジアン）。
+// 描画タイプ（slash/shockwave/flash/hit）は内部識別子。
+// 画像ファイル名は「BREAK VECTOR｜素材制作リスト」の「実装予定パス」を正とする。
+// 方向性のある画像は右向きを基準に制作。rotation は画像の補正角（ラジアン）。
 const EFFECTS={
   slash:    {seconds:.16,scale:1,rotation:0},
   shockwave:{seconds:.24,scale:1,rotation:0},
   flash:    {seconds:.10,scale:1,rotation:0},
   hit:      {seconds:.14,scale:1,rotation:0}
 };
-for(const kind of Object.keys(EFFECTS))ASSETS[kind]=`assets/effects/${kind}.png`;
+// 現在の描画箇所で使う、素材管理表に登録済みの画像のみを列挙する。
+// 例えば fx_sylvia_a は FX-015。未配置時は従来の Canvas 演出へフォールバック。
+const EFFECT_ASSET_IDS=[
+  'hit','fx_hit_heavy','fx_break',
+  'fx_sylvia_auto','fx_sylvia_a','fx_sylvia_s',
+  'fx_lisa_auto','fx_lisa_a','fx_lisa_s',
+  'fx_ayame_auto','fx_ayame_a','fx_ayame_s',
+  'fx_familiar_attack','fx_dorothy_dash','fx_dorothy_nova'
+];
+for(const id of EFFECT_ASSET_IDS)ASSETS[id]=`assets/effects/${id}.png`;
 const imgs={};
 for(const [key,url] of Object.entries(ASSETS)){
  const im=new Image();
@@ -1162,15 +1176,16 @@ function particlesAt(x,y,c,n=12){for(let i=0;i<n;i++){let a=rand(-Math.PI,Math.P
 function floatText(x,y,label,c='#fff2b4',big=false){texts.push({x,y,label,c,t:big?1.05:.73,max:big?1.05:.73,big})}
 // 表示専用。命中前後に動く自機・敵そのものへの参照は持たない。
 const attackEffects=[];
-function emitEffect(kind,x,y,radius,angle=null,halfArc=null){
+function emitEffect(kind,x,y,radius,angle=null,halfArc=null,assetKey=kind){
  const style=EFFECTS[kind];
- attackEffects.push({kind,x,y,radius,angle,halfArc,remaining:style.seconds});
+ // 画像の識別子と、演出の形状・秒数を分離。ゲームの命中判定には影響しない。
+ attackEffects.push({kind,assetKey,x,y,radius,angle,halfArc,remaining:style.seconds});
  if(attackEffects.length>64)attackEffects.shift();
 }
 
 function drawEffectImages(X,Y,scale){
  for(const fx of attackEffects){
-   const asset=imgs[fx.kind];
+   const asset=imgs[fx.assetKey];
    // 読込待ち・失敗時は従来の光弾、ヒットライン、粒子だけを表示。
    if(!asset.ready)continue;
    const style=EFFECTS[fx.kind],r=fx.radius*scale,size=2*r*style.scale;
@@ -1201,7 +1216,7 @@ function spawnAutoBullet(origin,target,source){
  const duration=clamp(length/(selected==='ayame'?1680:1550),.085,.27);
  const muzzle=Math.min(length*.38,familiar?13:23);
  const x=origin.x+Math.cos(a)*muzzle,y=origin.y+Math.sin(a)*muzzle;
- emitEffect('flash',x,y,24,a);
+ emitEffect('flash',x,y,24,a,null,familiar?'fx_familiar_attack':`fx_${selected}_auto`);
  bullets.push({kind:'round',x,y,tx:target.x,ty:target.y,a,t:duration,max:duration,color,radius});
  // 短いマズルフラッシュ。線状の軌跡は残さない。
  if(bullets.length>48)bullets.splice(0,bullets.length-48);
@@ -1219,13 +1234,13 @@ if(target.type==='armor'&&!armorFront&&rel>Math.PI/3&&Math.random()<.32)floatTex
 if(battleStats&&Object.hasOwn(battleStats,source))battleStats[source]+=applied;
 if(source==='action'||source==='special')hitStop=Math.max(hitStop,source==='special'?.046:.028);
 target.hp-=actual;
-emitEffect('hit',target.x,target.y,36);
+emitEffect('hit',target.x,target.y,36,null,null,(source==='action'||source==='special')?'fx_hit_heavy':'hit');
 // 正面からの通常射撃では崩れにくいが、AやSのブレイクは通る。
 // 側面＋35%、背面＋85%のブレイク補正で位置取りへの報酬を明確化する。
 const armorBreak=target.type!=='armor'?1:armorFront?(source==='auto'?.55:1):rel>Math.PI*2/3?1.85:1.35;
 target.br=clamp(target.br+br*(mult>=1.5?1.6:mult>1?1.35:1)*armorBreak,0,100);// 使い魔の連続命中だけはゲージ上昇量を独立して抑制する。
 const sGain=gaugeOverride!==null?gaugeOverride:(sp?0:mult>1?14:9);
-p.s=clamp(p.s+sGain,0,100);hitStreak++;maxHitStreak=Math.max(maxHitStreak,hitStreak);comboTime=4;if(source==='auto'||source==='familiar')spawnAutoBullet(origin,target,source);else bullets.push({kind:'beam',x:origin.x,y:origin.y,tx:target.x,ty:target.y,t:.12,sp});particlesAt(target.x,target.y,sp?'#ffe9a0':'#a9f5ff',sp?24:8);floatText(target.x,target.y-22,`${actual}${mult>1?' ×'+mult.toFixed(1):''}`,mult>1?'#ffd688':'#d6faff');if(flank&&Math.random()<.5)floatText(target.x,target.y-48,flank,'#ffd18b');if(target.br>=100&&(target.stun<=0||source==='action')){target.br=0;target.stun=2.2;target.wind=0;target.chargeT=0;if(battleStats)battleStats.breaks++;playSfx('break');floatText(target.x,target.y-55,'BREAK!','#ffe185',true);if(Math.random()<.35)say(lines[selected].break,'advantage',2.7,1);particlesAt(target.x,target.y,'#ffe185',25)}if(target.hp<=0){if(!visibleEnemy(target,0)){notice='OFFSCREEN K.O. +'+(target.type==='boss'?1000:target.type==='armor'?250:target.type==='charger'?180:target.type==='ranger'?200:100);noticeT=.95;}particlesAt(target.x,target.y,'#ffb6a7',30);combo++;maxCombo=Math.max(maxCombo,combo);comboTime=4;kills++;if(battleStats){if(target.type==='charger')battleStats.chargerKO++;if(target.type==='armor')battleStats.armorKO++;}const basePts=target.type==='boss'?1000:target.type==='armor'?250:target.type==='charger'?180:target.type==='ranger'?200:100;addScore(basePts,target.x,target.y,'K.O.');if(mult>1)addScore(mult>=1.5?100:50,target.x,target.y-45,flank);if(target.stun>0)addScore(100,target.x,target.y-65,'BREAK FINISH');enemies=enemies.filter(e=>e!==target);if(kills>=total){if(!waveDamaged)addScore(300,p.x,p.y-40,'NO DAMAGE');if(wave===3)finish(true);else{areaState='travel';setupSupplies(wave);notice='AREA CLEAR / SUPPLY ↑';noticeT=1.5;floatText(p.x,p.y-75,'SUPPLY AHEAD ↑','#8af5d2',true)}}else fillSpawns()}}
+p.s=clamp(p.s+sGain,0,100);hitStreak++;maxHitStreak=Math.max(maxHitStreak,hitStreak);comboTime=4;if(source==='auto'||source==='familiar')spawnAutoBullet(origin,target,source);else bullets.push({kind:'beam',x:origin.x,y:origin.y,tx:target.x,ty:target.y,t:.12,sp});particlesAt(target.x,target.y,sp?'#ffe9a0':'#a9f5ff',sp?24:8);floatText(target.x,target.y-22,`${actual}${mult>1?' ×'+mult.toFixed(1):''}`,mult>1?'#ffd688':'#d6faff');if(flank&&Math.random()<.5)floatText(target.x,target.y-48,flank,'#ffd18b');if(target.br>=100&&(target.stun<=0||source==='action')){emitEffect('hit',target.x,target.y,50,null,null,'fx_break');target.br=0;target.stun=2.2;target.wind=0;target.chargeT=0;if(battleStats)battleStats.breaks++;playSfx('break');floatText(target.x,target.y-55,'BREAK!','#ffe185',true);if(Math.random()<.35)say(lines[selected].break,'advantage',2.7,1);particlesAt(target.x,target.y,'#ffe185',25)}if(target.hp<=0){if(!visibleEnemy(target,0)){notice='OFFSCREEN K.O. +'+(target.type==='boss'?1000:target.type==='armor'?250:target.type==='charger'?180:target.type==='ranger'?200:100);noticeT=.95;}particlesAt(target.x,target.y,'#ffb6a7',30);combo++;maxCombo=Math.max(maxCombo,combo);comboTime=4;kills++;if(battleStats){if(target.type==='charger')battleStats.chargerKO++;if(target.type==='armor')battleStats.armorKO++;}const basePts=target.type==='boss'?1000:target.type==='armor'?250:target.type==='charger'?180:target.type==='ranger'?200:100;addScore(basePts,target.x,target.y,'K.O.');if(mult>1)addScore(mult>=1.5?100:50,target.x,target.y-45,flank);if(target.stun>0)addScore(100,target.x,target.y-65,'BREAK FINISH');enemies=enemies.filter(e=>e!==target);if(kills>=total){if(!waveDamaged)addScore(300,p.x,p.y-40,'NO DAMAGE');if(wave===3)finish(true);else{areaState='travel';setupSupplies(wave);notice='AREA CLEAR / SUPPLY ↑';noticeT=1.5;floatText(p.x,p.y-75,'SUPPLY AHEAD ↑','#8af5d2',true)}}else fillSpawns()}}
 function setPortrait(state='normal'){faceState=state;faceT=state==='normal'?0:3;const key=`${selected}_${state}`,it=imgs[key];const box=$('#portrait');if(prevPortrait===key)return;prevPortrait=key;box.innerHTML='';if(it?.ready){const im=document.createElement('img');im.src=it.im.src;im.alt=models[selected].name+' '+state;box.appendChild(im)}else{
   // UI検討用の仮立ち絵。最終キャライラストは assets/portraits/ に置くだけで差し替え可能。
   const hair={sylvia:'#576ca8',lisa:'#504b85',ayame:'#8b80b7',dorothy:'#62548c'}[selected];
@@ -1255,7 +1270,7 @@ function blastAttack(){
  if(battleStats)battleStats.d++;
  playSfx('a');
  const range=225;
- emitEffect('shockwave',p.x,p.y,range);
+ emitEffect('shockwave',p.x,p.y,range,null,null,'fx_dorothy_nova');
  for(const e of [...enemies]){
    if(dst(p,e)<range+e.r&&clearLine(p.x,p.y,e.x,e.y))tagHit(e,105,24,true,null,'action');
  }
@@ -1280,7 +1295,7 @@ function launchSeekers(){
  attackCD=SEEKER_COOL;
  if(battleStats)battleStats.a++;playSfx('a');
  const dir=p.a,x=p.x+Math.cos(dir)*34,y=p.y+Math.sin(dir)*34;
- emitEffect('flash',x,y,32,dir);
+ emitEffect('flash',x,y,32,dir,null,'fx_ayame_a');
  seekers.push({x,y,a:dir,life:SEEKER_LIFE,max:SEEKER_LIFE,
    // 射出時点の接近している敵を優先する。射出後はゆっくり旋回。
    target:enemies.filter(e=>e.hp>0&&dst(p,e)<610)
@@ -1327,7 +1342,7 @@ function tickSeekers(dt){
    // 命中によって距離を確保。ブレイク状態でも減速効果を蓄積する。
    // 命中点周辺の敵を先に列挙。制圧は火力ではなく「射撃時間を作る」役割。
    const nearby=enemies.filter(e=>e!==hit&&e.hp>0&&Math.hypot(e.x-hx,e.y-hy)<=AYAME_SHOCK_RADIUS+e.r);
-   emitEffect('shockwave',hx,hy,AYAME_SHOCK_RADIUS);
+   emitEffect('shockwave',hx,hy,AYAME_SHOCK_RADIUS,null,null,'fx_ayame_a');
    tagHit(hit,20,24,false,null,'action',prev);
    if(enemies.includes(hit)){
     hit.slow=Math.max(hit.slow||0,AYAME_SLOW_TIME);
@@ -1448,7 +1463,7 @@ function startRush(){
  attackCD=RUSH_COOL;
  if(battleStats)battleStats.a++;playSfx('a');
  dash={dir:p.a,remaining:RUSH_LENGTH,hit:new Set()};
- emitEffect('flash',p.x,p.y,RUSH_HIT_RADIUS,dash.dir);
+ emitEffect('flash',p.x,p.y,RUSH_HIT_RADIUS,dash.dir,null,'fx_dorothy_dash');
  dodge=Math.max(dodge,.27); // 突撃中の敵攻撃は受けない
  notice='WIDE PHANTOM RUSH';noticeT=.5;
  particlesAt(p.x,p.y,'#e8b3ff',26);
@@ -1491,7 +1506,7 @@ function activeAttack(){
  if(battleStats)battleStats.a++;
  const dir=p.a,halfArc=spec.arc*Math.PI/360;
  const found=enemies.filter(e=>e.hp>0&&visibleEnemy(e,0)&&clearLine(p.x,p.y,e.x,e.y)&&dst(p,e)<=spec.range+e.r&&Math.abs(adiff(Math.atan2(e.y-p.y,e.x-p.x),dir))<halfArc).sort((a,b)=>dst(p,a)-dst(p,b));
- emitEffect('slash',p.x,p.y,spec.range,dir,halfArc);
+ emitEffect('slash',p.x,p.y,spec.range,dir,halfArc,`fx_${selected}_a`);
  const counter=selected==='sylvia'&&counterWindow>0;
  const targets=selected==='lisa'?found.slice(0,2):counter?[found.find(e=>e.id===counterTargetId)||found[0]].filter(Boolean):found.slice(0,1);
  let flankSuccess=false;
@@ -1572,7 +1587,7 @@ function fireSpecial(){
  if(selected==='sylvia'||selected==='lisa'){
    const wide=selected==='sylvia';
    const range=wide?t.range+130:t.range+80,arc=wide?1.22:.37;
-   emitEffect('slash',p.x,p.y,range,p.a,arc);
+   emitEffect('slash',p.x,p.y,range,p.a,arc,`fx_${selected}_s`);
    const targets=enemies.filter(e=>clearLine(p.x,p.y,e.x,e.y)&&dst(p,e)<range+e.r&&Math.abs(adiff(Math.atan2(e.y-p.y,e.x-p.x),p.a))<arc);
    for(const e of [...targets]){
      tagHit(e,wide?148:285,wide?30:62,true);
@@ -1582,7 +1597,7 @@ function fireSpecial(){
    particlesAt(p.x,p.y,wide?'#9af5ff':'#ffd28d',36);
  }else if(selected==='ayame'){
    const range=480;
-   emitEffect('shockwave',p.x,p.y,range);
+   emitEffect('shockwave',p.x,p.y,range,null,null,'fx_ayame_s');
    const targets=enemies.filter(e=>clearLine(p.x,p.y,e.x,e.y)&&dst(p,e)<range+e.r);
    for(const e of [...targets])tagHit(e,260,55,true);
    notice=t.s;
